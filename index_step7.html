@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>টুকিটাকি মাইক্রোফাইন্যান্স</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4338ca">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="টুকিটাকি">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --pri:#4338ca; --pri2:#6366f1; --bg:#f1f5f9; --ok:#16a34a; --bad:#e5484d; }
+  * { -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif; background:var(--bg); color:#1e293b; font-size:16px; }
+  header { background:linear-gradient(135deg,#312e81,#4f46e5 60%,#7c3aed); color:#fff; padding:18px 16px 14px; text-align:center; border-radius:0 0 22px 22px; box-shadow:0 4px 14px rgba(67,56,202,.35); }
+  header h2 { margin:0 0 4px; font-size:24px; letter-spacing:.3px; }
+  header p { margin:2px 0 8px; opacity:.9; font-size:14px; }
+  header button { width:auto; padding:8px 22px; font-size:14px; background:rgba(255,255,255,.2); }
+  h3 { margin:0 0 8px; font-size:18px; color:#312e81; }
+  .box { background:#fff; margin:12px; padding:16px; border-radius:16px; box-shadow:0 2px 10px rgba(15,23,42,.08); }
+  input, select { width:100%; padding:12px; margin:6px 0; font-size:16px; box-sizing:border-box; border:1.5px solid #cbd5e1; border-radius:10px; background:#fff; font-family:inherit; }
+  input:focus, select:focus { outline:none; border-color:var(--pri2); box-shadow:0 0 0 3px rgba(99,102,241,.2); }
+  input[type=checkbox] { width:auto; margin-right:8px; transform:scale(1.4); }
+  label { display:block; margin-top:8px; color:#475569; font-size:14px; }
+  button { background:var(--pri); color:#fff; border:none; padding:13px; width:100%; font-size:16px; border-radius:12px; margin-top:8px; font-family:inherit; font-weight:600; box-shadow:0 2px 6px rgba(67,56,202,.25); }
+  button:active { transform:scale(.98); }
+  button:disabled { background:#94a3b8; box-shadow:none; }
+  button.small { width:auto; padding:8px 14px; font-size:14px; margin:4px 4px 4px 0; }
+  button.red { background:#dc2626; color:#fff; }
+  button.green { background:#15803d; color:#fff; }
+  .out { background:#64748b; }
+  .err { color:#dc2626; margin-top:10px; }
+  .warn { color:#b91c1c; font-size:14px; }
+  .hint { color:#64748b; font-size:14px; margin:4px 0; }
+  .tabs { display:flex; gap:8px; margin:14px 12px 4px; overflow-x:auto; padding-bottom:6px; }
+  .tab { background:#e0e7ff; color:#3730a3; margin:0; padding:10px 18px; font-size:15px; width:auto; flex:0 0 auto; border-radius:999px; box-shadow:none; }
+  .tab.on { background:var(--pri); color:#fff; box-shadow:0 3px 8px rgba(67,56,202,.35); }
+  .item { border-bottom:1px solid #e2e8f0; padding:10px 0; line-height:1.6; }
+  .item:last-child { border-bottom:none; }
+  .info { background:#eef2ff; padding:12px; border-radius:12px; font-size:15px; line-height:1.6; margin:8px 0; }
+  .dup { background:#fff7ed; padding:12px; border-radius:12px; font-size:15px; line-height:1.6; margin:8px 0; border:1px solid #fb923c; }
+  .emi { font-size:20px; color:var(--pri); }
+  .kpis { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .kpi { background:#eef2ff; border-radius:10px; padding:12px 6px; text-align:center; }
+  .kpi b { display:block; font-size:20px; color:#1e3a8a; }
+  .kpi span { font-size:12px; color:#444; }
+  .kpi { background:linear-gradient(135deg,#eef2ff,#e0e7ff); }
+  .rings { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .ringBox { flex:1 1 140px; text-align:center; background:#f8fafc; border-radius:14px; padding:10px 6px; }
+  .legend { font-size:13px; color:#334155; margin:2px 0; }
+  .dotG, .dotR { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--ok); vertical-align:middle; }
+  .dotR { background:var(--bad); }
+  .brow { display:flex; align-items:center; gap:8px; margin-top:8px; font-size:14px; }
+  .bname { flex:0 0 88px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .btrack { flex:1; background:#e2e8f0; border-radius:8px; height:14px; overflow:hidden; }
+  .btrack.red { background:#fecaca; }
+  .bfill { background:linear-gradient(90deg,#16a34a,#4ade80); height:100%; border-radius:8px; }
+  .bval { flex:0 0 64px; text-align:right; font-weight:600; }
+  .bsub { font-size:12px; color:#64748b; margin:0 0 2px 96px; }
+  .tbl { width:100%; border-collapse:collapse; font-size:13px; min-width:420px; }
+  .tbl th { background:#eef2ff; color:#312e81; text-align:left; padding:6px; }
+  .tbl td { padding:6px; border-bottom:1px solid #e2e8f0; }
+  .tbl tr.tot td { font-weight:700; background:#f8fafc; }
+  .red { color:#c00; }
+  .green { color:#0a7a2f; }
+  a { color:#1e3a8a; }
+  details { margin-top:6px; }
+  summary { color:#1e3a8a; }
+  .photoSlot { border:1px dashed #888; padding:8px; margin:8px 0; border-radius:8px; }
+  .photoSlot img { max-width:100%; max-height:220px; display:block; margin-top:6px; border-radius:6px; }
+  .pimg { width:48%; margin:1%; border-radius:6px; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:10px; font-size:12px; color:#fff; }
+  .pend { background:#e08a00; }
+  .appr { background:#0a7a2f; }
+  .rej { background:#c00; }
+  @media print {
+    body * { visibility:hidden; }
+    #printArea, #printArea * { visibility:visible; }
+    #printArea { position:absolute; left:0; top:0; width:100%; box-shadow:none; }
+    .noPrint { display:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loginBox" class="box">
+  <h2>লগইন করুন</h2>
+  <input id="email" type="email" placeholder="ইমেইল">
+  <input id="pass" type="password" placeholder="পাসওয়ার্ড">
+  <button id="loginBtn">লগইন</button>
+  <p id="err" class="err"></p>
+</div>
+
+<div id="app" style="display:none">
+  <header>
+    <h2>টুকিটাকি মাইক্রোফাইন্যান্স</h2>
+    <p id="who"></p>
+    <div id="branchWrap" style="display:none"><select id="branchSel"></select></div>
+    <button id="logoutBtn" class="out">লগআউট</button>
+  </header>
+
+  <div class="tabs">
+    <button id="tabD" class="tab" style="display:none">ড্যাশবোর্ড</button>
+    <button id="tabR" class="tab" style="display:none">রিপোর্ট</button>
+    <button id="tabA" class="tab">আবেদন</button>
+    <button id="tabG" class="tab">গ্রুপ</button>
+    <button id="tabC" class="tab">কাস্টমার</button>
+    <button id="tabL" class="tab">লোন</button>
+    <button id="tabK" class="tab">আদায়</button>
+    <button id="tabS" class="tab" style="display:none">স্টাফ ও ব্রাঞ্চ</button>
+  </div>
+
+  <!-- ড্যাশবোর্ড -->
+  <div id="dashPane" style="display:none">
+    <div class="box">
+      <h3>📊 ব্যবসার সারাংশ</h3>
+      <label>সময়কাল</label>
+      <select id="anPeriod">
+        <option value="today">আজ</option>
+        <option value="yesterday">গতকাল</option>
+        <option value="week">এই সপ্তাহ</option>
+        <option value="month" selected>এই মাস</option>
+        <option value="lastmonth">গত মাস</option>
+        <option value="d30">গত ৩০ দিন</option>
+        <option value="year">এই বছর</option>
+        <option value="lastyear">গত বছর</option>
+        <option value="all">শুরু থেকে এখন পর্যন্ত</option>
+        <option value="custom">নিজে তারিখ দিন</option>
+      </select>
+      <div id="anCustom" style="display:none">
+        <label>শুরুর তারিখ</label><input id="anFrom" type="date">
+        <label>শেষের তারিখ</label><input id="anTo" type="date">
+      </div>
+      <p id="anRange" class="hint"></p>
+    </div>
+    <div id="anOut"></div>
+
+    <div class="box"><h3>📅 দিন অনুযায়ী কাজ</h3><p class="hint">নিচের অংশ একটি নির্দিষ্ট দিনের কিস্তি, বকেয়া ও আদায়।</p></div>
+    <div class="box">
+      <label>তারিখ নির্বাচন করুন</label>
+      <input id="dDate" type="date">
+      <div id="kpis" class="kpis"></div>
+      <p id="dFreq" class="hint"></p>
+    </div>
+    <div class="box"><h3>📅 এই দিনের কিস্তি</h3><div id="dDue"></div></div>
+    <div class="box"><h3>⚠️ Overdue তালিকা</h3><div id="dOver"></div></div>
+    <div class="box"><h3>💰 এই দিনের আদায় (আদায়কারী অনুযায়ী)</h3><div id="dCol"></div></div>
+  </div>
+
+  <!-- রিপোর্ট -->
+  <div id="reportPane" style="display:none">
+    <div class="box">
+      <h3>দিন সমাপ্তি রিপোর্ট</h3>
+      <label>তারিখ</label>
+      <input id="rDate" type="date">
+      <button id="rBtn">রিপোর্ট দেখুন</button>
+    </div>
+    <div id="rOut"></div>
+  </div>
+
+  <!-- আবেদন -->
+  <div id="applyPane" style="display:none">
+    <div class="box">
+      <h3>নতুন লোন আবেদন</h3>
+      <label>পুরনো কাস্টমার খুঁজুন (নাম বা ফোন)</label>
+      <input id="aSearch" placeholder="নাম বা ফোন লিখুন" autocomplete="off">
+      <div id="aMatches"></div>
+      <div id="aSelInfo" class="info" style="display:none"></div>
+
+      <input id="aName" placeholder="কাস্টমারের নাম">
+      <input id="aPhone" type="tel" placeholder="ফোন নম্বর">
+      <div id="aDup"></div>
+      <div id="aDupX"></div>
+      <input id="aAddr" placeholder="ঠিকানা">
+      <input id="aHusband" placeholder="স্বামীর নাম">
+      <div id="aBranchWrap" style="display:none">
+        <label>ব্রাঞ্চ</label>
+        <select id="aBranch"></select>
+      </div>
+      <label>গ্রুপ</label>
+      <select id="aGroup"></select>
+      <input id="aNewGroup" placeholder="নতুন গ্রুপের নাম লিখুন" style="display:none">
+
+      <h4>কী লোন চান</h4>
+      <label><input type="checkbox" id="aCashOn"> ক্যাশ লোন</label>
+      <input id="aCashAmt" type="number" placeholder="ক্যাশ লোনের পরিমাণ (টাকা)" style="display:none">
+      <label><input type="checkbox" id="aProdOn"> প্রোডাক্ট লোন</label>
+      <input id="aProdName" placeholder="প্রোডাক্টের নাম (যেমন: শোকেস, আলমারি)" style="display:none">
+      <input id="aProdAmt" type="number" placeholder="প্রোডাক্টের মূল্য (টাকা)" style="display:none">
+
+      <label>এই ব্যবসা কার নামে যাবে?</label>
+      <select id="aBiz"></select>
+
+      <h4>ছবি (সর্বোচ্চ ৩টি)</h4>
+      <div class="photoSlot"><b>১. কাস্টমারের ছবি (বাধ্যতামূলক)</b>
+        <div class="photoBtns"><button type="button" class="small" id="aCamB1">📷 ক্যামেরা</button> <button type="button" class="small out" id="aGalB1">🖼️ গ্যালারি</button></div><input type="file" accept="image/*" capture="environment" id="aPc1" style="display:none"><input type="file" accept="image/*" id="aPh1" style="display:none"><img id="aPv1" style="display:none"></div>
+      <div class="photoSlot"><b>২. বাড়ির ছবি</b>
+        <div class="photoBtns"><button type="button" class="small" id="aCamB2">📷 ক্যামেরা</button> <button type="button" class="small out" id="aGalB2">🖼️ গ্যালারি</button></div><input type="file" accept="image/*" capture="environment" id="aPc2" style="display:none"><input type="file" accept="image/*" id="aPh2" style="display:none"><img id="aPv2" style="display:none"></div>
+      <div class="photoSlot"><b>৩. অন্য কোনো ছবি (ঐচ্ছিক)</b>
+        <div class="photoBtns"><button type="button" class="small" id="aCamB3">📷 ক্যামেরা</button> <button type="button" class="small out" id="aGalB3">🖼️ গ্যালারি</button></div><input type="file" accept="image/*" capture="environment" id="aPc3" style="display:none"><input type="file" accept="image/*" id="aPh3" style="display:none"><img id="aPv3" style="display:none"></div>
+
+      <p class="hint">📍 জমা দেওয়ার সময় আপনার লোকেশন সেভ হবে। ফোনের লোকেশন (GPS) অন রাখুন।</p>
+      <button id="aSubmit">আবেদন জমা দিন</button>
+      <p class="warn">⚠️ জমা দেওয়ার পর আবেদন বদলানো যাবে না।</p>
+    </div>
+
+    <div class="box">
+      <h3 id="aListTitle">আবেদনের তালিকা</h3>
+      <select id="aFilter">
+        <option value="pending">অপেক্ষায়</option>
+        <option value="approved">অনুমোদিত (ডিসবার্সের অপেক্ষায়)</option>
+        <option value="disbursed">লোন চালু হয়েছে</option>
+        <option value="rejected">বাতিল</option>
+        <option value="all">সব</option>
+      </select>
+      <div id="aList"></div>
+    </div>
+  </div>
+
+  <!-- গ্রুপ -->
+  <div id="groupsPane" style="display:none">
+    <div class="box">
+      <h3>সব গ্রুপ</h3>
+      <p class="hint">নতুন গ্রুপ বানাতে কাস্টমার ট্যাবে গ্রুপের নতুন নাম লিখুন।</p>
+      <div id="groupList"></div>
+    </div>
+  </div>
+
+  <!-- কাস্টমার -->
+  <div id="customersPane" style="display:none">
+    <div id="printArea" class="box" style="display:none"></div>
+    <div class="box mgrOnly">
+      <h3 id="cTitle">নতুন কাস্টমার</h3>
+      <input id="cName" placeholder="কাস্টমারের নাম">
+      <input id="cPhone" type="tel" placeholder="ফোন নম্বর">
+      <input id="cAddr" placeholder="ঠিকানা">
+      <input id="cGroupName" list="groupNames" placeholder="গ্রুপের নাম (নতুন লিখুন বা তালিকা থেকে বাছুন)" autocomplete="off">
+      <datalist id="groupNames"></datalist>
+      <div id="cWeekWrap" style="display:none">
+        <label>এই গ্রুপের কিস্তির দিন</label>
+        <select id="cWeekday">
+          <option value="">দিন নির্বাচন করুন</option>
+          <option value="6">শনিবার</option>
+          <option value="0">রবিবার</option>
+          <option value="1">সোমবার</option>
+          <option value="2">মঙ্গলবার</option>
+          <option value="3">বুধবার</option>
+          <option value="4">বৃহস্পতিবার</option>
+          <option value="5">শুক্রবার</option>
+        </select>
+      </div>
+      <p id="cGroupHint" class="hint"></p>
+      <button id="addCustBtn">কাস্টমার যোগ করুন</button>
+      <button id="cCancelBtn" class="out" style="display:none">সম্পাদনা বাতিল</button>
+    </div>
+    <div class="box"><h3>সব কাস্টমার</h3><div id="custList"></div></div>
+  </div>
+
+  <!-- লোন -->
+  <div id="loansPane" style="display:none">
+    <div class="box">
+      <h3>ডিসবার্সের অপেক্ষায় (অনুমোদিত আবেদন)</h3>
+      <p class="hint">লোন দিতে আবেদনের পাশের বাটনে চেপে এন্ট্রি জমা দিন। অ্যাডমিন অনুমোদন করলে লোন চালু হবে।</p>
+      <div id="dWaitList"></div>
+    </div>
+    <div class="box" id="dFormBox" style="display:none">
+      <h3>ডিসবার্সমেন্ট এন্ট্রি</h3>
+      <div id="dFormBody"></div>
+    </div>
+    <div class="box">
+      <h3>অনুমোদনের অপেক্ষায় ডিসবার্সমেন্ট</h3>
+      <div id="dPendList"></div>
+    </div>
+    <div class="box"><h3>সব লোন ও লেজার</h3><div id="loanList"></div></div>
+  </div>
+
+  
+
+  <!-- স্টাফ ও ব্রাঞ্চ -->
+  <div id="staffPane" style="display:none">
+    <div class="box">
+      <h3>🏢 ব্রাঞ্চ</h3>
+      <div id="branchList"></div>
+      <input id="newBranchName" placeholder="নতুন ব্রাঞ্চের নাম (যেমন: ধূপগুড়ি)">
+      <button id="addBranchBtn">ব্রাঞ্চ যোগ করুন</button>
+    </div>
+    <div class="box">
+      <h3>👥 স্টাফ, ম্যানেজার ও অ্যাডমিন</h3>
+      <p class="hint">নতুন কেউ প্রথমবার লগইন করলে এখানে "⏳ অপেক্ষায়" দেখাবে। নাম, রোল ও ব্রাঞ্চ দিয়ে "চালু" টিক দিন, তারপর সেভ করুন।</p>
+      <div id="userList"></div>
+    </div>
+    <div class="box">
+      <h3>🔧 পুরনো ডেটায় ব্রাঞ্চ বসান</h3>
+      <p class="hint">ব্রাঞ্চ চালুর আগের সব গ্রুপ, কাস্টমার, লোন, আদায় একটা ব্রাঞ্চে বসবে। শুধু একবারই করবেন।</p>
+      <select id="migBranch"></select>
+      <button id="migBtn" class="out">পুরনো ডেটায় ব্রাঞ্চ বসান</button>
+      <p id="migMsg" class="hint"></p>
+    </div>
+  </div>
+
+  <!-- আদায় -->
+  <div id="collectPane" style="display:none">
+    <div class="box">
+      <h3>কিস্তি আদায়</h3>
+      <label>১. গ্রুপ নির্বাচন করুন</label>
+      <select id="kGroup"></select>
+      <label>২. কাস্টমার নির্বাচন করুন</label>
+      <select id="kCust"></select>
+      <div id="kLoanWrap" style="display:none">
+        <label>কোন লোনের কিস্তি?</label>
+        <select id="kLoan"></select>
+      </div>
+      <div id="kInfo" class="info" style="display:none"></div>
+      <label>আদায়ের পরিমাণ (টাকা)</label>
+      <input id="kAmount" type="number" placeholder="আদায়ের পরিমাণ">
+      <label>তারিখ</label>
+      <input id="kDate" type="date">
+      <input id="kNote" placeholder="মন্তব্য (ঐচ্ছিক)">
+      <p class="hint">📍 এন্ট্রির সময় লোকেশন সেভ হবে। ফোনের লোকেশন (GPS) অন রাখুন।</p>
+      <button id="addColBtn">আদায় এন্ট্রি দিন</button>
+      <p class="warn">⚠️ এন্ট্রি দেওয়ার পর বদলানো বা মোছা যাবে না।</p>
+    </div>
+
+    <div class="box">
+      <h3>দিনের হিসাব জমা</h3>
+      <label>তারিখ</label>
+      <input id="sDate" type="date">
+      <div id="sInfo" class="info"></div>
+      <button id="subBtn">দিনের হিসাব জমা দিন</button>
+      <p class="warn">⚠️ জমা দিলে এই তারিখে আর আদায় এন্ট্রি দেওয়া যাবে না।</p>
+    </div>
+
+    <div class="box"><h3>সাম্প্রতিক আদায়</h3><div id="colList"></div></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, writeBatch, collection, addDoc, getDocs, query, where, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCcHE9hETjfaGoapW9HuDaeXB2ifGFH6qk",
+  authDomain: "microfinance-4b98c.firebaseapp.com",
+  projectId: "microfinance-4b98c",
+  storageBucket: "microfinance-4b98c.firebasestorage.app",
+  messagingSenderId: "703488489794",
+  appId: "1:703488489794:web:0f1b83f9458c459b5c30db"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* মাসিক কিস্তি প্রতি মাসের কত নম্বর সপ্তাহে হবে (২ = দ্বিতীয় সপ্তাহ) */
+const MONTHLY_WEEK = 2;
+const DAYS = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+
+const $ = (id) => document.getElementById(id);
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+let me = null;
+let groupsCache = {};
+let custCache = {};
+let loansCache = {};
+let collByLoan = {};
+let subsCache = {};
+let cashCache = {};
+let appsCache = {};
+let editCustId = null;
+
+let branchesCache = {};
+let usersCache = {};
+let curBranch = "";
+
+function isAdmin() { return !!me && me.role === "admin"; }
+function isMgr() { return !!me && (me.role === "admin" || me.role === "manager"); }
+function roleName(r) { return r === "admin" ? "অ্যাডমিন" : r === "manager" ? "ম্যানেজার" : "স্টাফ"; }
+function myBranchIds() {
+  if (isAdmin()) { return Object.keys(branchesCache); }
+  return (me && me.branchIds) ? me.branchIds : [];
+}
+function branchName(id) { return (branchesCache[id] && branchesCache[id].name) || (id ? "অজানা ব্রাঞ্চ" : "ব্রাঞ্চ ছাড়া"); }
+
+/* সংগ্রহ থেকে শুধু বর্তমান ব্রাঞ্চের ডকুমেন্ট আনা (অ্যাডমিন চাইলে সব) */
+async function scopedDocs(coll, extra) {
+  const cons = extra || [];
+  if (isAdmin()) {
+    let q;
+    if (curBranch) { q = query.apply(null, [collection(db, coll), where("branchId", "==", curBranch)].concat(cons)); }
+    else if (cons.length) { q = query.apply(null, [collection(db, coll)].concat(cons)); }
+    else { q = collection(db, coll); }
+    const snap = await getDocs(q);
+    return snap.docs;
+  }
+  const ids = curBranch ? [curBranch] : myBranchIds();
+  const res = await Promise.all(ids.map(function (id) {
+    return getDocs(query.apply(null, [collection(db, coll), where("branchId", "==", id)].concat(cons)));
+  }));
+  let out = [];
+  res.forEach(function (s) { out = out.concat(s.docs); });
+  return out;
+}
+/* অ্যাপ্লিকেশনের ছবির কোয়েরি (অ্যাডমিন ছাড়া বাকিদের ব্রাঞ্চসহ) */
+function photoQuery(appId, branchId) {
+  if (isAdmin() || !branchId) { return query(collection(db, "appPhotos"), where("appId", "==", appId)); }
+  return query(collection(db, "appPhotos"), where("appId", "==", appId), where("branchId", "==", branchId));
+}
+
+/* ---------- তারিখের হিসাব ---------- */
+function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+function fmt(d) { return pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + "/" + d.getFullYear(); }
+function ymd(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function parseDate(s) { const p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+function addMonths(d, n) {
+  const day = d.getDate();
+  const x = new Date(d.getFullYear(), d.getMonth() + n, 1);
+  const last = new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate();
+  x.setDate(Math.min(day, last));
+  return x;
+}
+function todayStr() { return ymd(new Date()); }
+function fmtTime(ts) {
+  if (!ts || !ts.seconds) { return ""; }
+  const d = new Date(ts.seconds * 1000);
+  return fmt(d) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+}
+function freqName(f) {
+  return f === "weekly" ? "সাপ্তাহিক" : f === "14days" ? "১৪ দিনের" : "মাসিক";
+}
+/* মাসের n-তম নির্দিষ্ট বার (wd: 0=রবি ... 6=শনি) */
+function nthWeekday(y, m, wd, n) {
+  const first = new Date(y, m, 1);
+  const delta = (wd - first.getDay() + 7) % 7;
+  return new Date(y, m, 1 + delta + (n - 1) * 7);
+}
+function nextWeekdayOnOrAfter(d, wd) {
+  const delta = (wd - d.getDay() + 7) % 7;
+  return addDays(d, delta);
+}
+function firstMonthly(d, wd) {
+  let c = nthWeekday(d.getFullYear(), d.getMonth(), wd, MONTHLY_WEEK);
+  if (c < d) { c = nthWeekday(d.getFullYear(), d.getMonth() + 1, wd, MONTHLY_WEEK); }
+  return c;
+}
+function weekdayText(g) {
+  return (g && typeof g.weekday === "number") ? DAYS[g.weekday] : "সেট করা নেই";
+}
+
+function buildSchedule(loan) {
+  const start = parseDate(loan.firstDueDate);
+  const count = Number(loan.installments);
+  const inst = Number(loan.installmentAmount);
+  const total = Number(loan.totalPayable);
+  const list = [];
+  for (let i = 0; i < count; i++) {
+    let date;
+    if (loan.frequency === "monthly") {
+      if (loan.scheduleMode === "nth") {
+        date = nthWeekday(start.getFullYear(), start.getMonth() + i, start.getDay(), Number(loan.monthlyWeek) || MONTHLY_WEEK);
+      } else {
+        date = addMonths(start, i);
+      }
+    } else {
+      date = addDays(start, i * (loan.frequency === "weekly" ? 7 : 14));
+    }
+    const amount = i < count - 1 ? inst : total - inst * (count - 1);
+    list.push({ date: date, amount: amount });
+  }
+  return list;
+}
+function paidOf(loanId) {
+  const arr = collByLoan[loanId] || [];
+  let s = 0;
+  arr.forEach(function (c) { s += Number(c.amount); });
+  return s;
+}
+function dueTillToday(loan) {
+  const t0 = parseDate(todayStr());
+  let due = 0;
+  buildSchedule(loan).forEach(function (s) { if (s.date <= t0) due += s.amount; });
+  return due;
+}
+function firstUnpaidDate(loan, paid) {
+  let cum = 0;
+  const sch = buildSchedule(loan);
+  for (let i = 0; i < sch.length; i++) {
+    cum += sch[i].amount;
+    if (cum > paid) { return sch[i].date; }
+  }
+  return null;
+}
+/* একটি লোনের নির্দিষ্ট দিনের অবস্থা */
+function analyze(l, dStr) {
+  const D = parseDate(dStr);
+  const total = Number(l.totalPayable);
+  const arr = collByLoan[l.id] || [];
+  let paidBefore = 0, paidDay = 0;
+  arr.forEach(function (c) {
+    const cd = String(c.collectionDate);
+    const a = Number(c.amount);
+    if (cd < dStr) { paidBefore += a; } else if (cd === dStr) { paidDay += a; }
+  });
+  const paidUpTo = paidBefore + paidDay;
+  let dueBefore = 0, dueIncl = 0, todayInst = 0;
+  buildSchedule(l).forEach(function (s) {
+    if (s.date < D) { dueBefore += s.amount; }
+    if (s.date <= D) { dueIncl += s.amount; }
+    if (s.date.getTime() === D.getTime()) { todayInst += s.amount; }
+  });
+  return {
+    l: l, total: total, paidBefore: paidBefore, paidDay: paidDay, paidUpTo: paidUpTo,
+    todayInst: todayInst,
+    active: total - paidBefore > 0,
+    pendingEnd: Math.max(0, dueIncl - paidUpTo),
+    overEnd: Math.max(0, dueBefore - paidUpTo)
+  };
+}
+function telLink(p) {
+  const n = String(p || "").replace(/[^0-9+]/g, "");
+  return n ? '<a href="tel:' + n + '">📞 ' + esc(p) + "</a>" : "";
+}
+function loanLabel(l) {
+  return l.loanType === "product" ? "প্রোডাক্ট লোন" + (l.productName ? " (" + l.productName + ")" : "") : l.loanType === "cash" ? "ক্যাশ লোন" : "লোন";
+}
+
+/* ---------- লোকেশন ---------- */
+function getLocation() {
+  return new Promise(function (resolve, reject) {
+    if (!navigator.geolocation) { reject(new Error("এই ফোনে লোকেশন সুবিধা নেই")); return; }
+    navigator.geolocation.getCurrentPosition(
+      function (p) { resolve({ lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) }); },
+      function () { reject(new Error("লোকেশন পাওয়া যায়নি। ফোনের লোকেশন (GPS) অন করুন এবং Chrome-কে লোকেশনের অনুমতি দিন, তারপর আবার চেষ্টা করুন।")); },
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+    );
+  });
+}
+function mapLink(o) {
+  if (typeof o.lat !== "number" || typeof o.lng !== "number") { return "📍 লোকেশন নেই"; }
+  return '<a href="https://www.google.com/maps?q=' + o.lat + "," + o.lng + '" target="_blank">📍 লোকেশন দেখুন</a>';
+}
+
+/* ---------- ছবি ---------- */
+function finishCanvas(cv) {
+  let q = 0.7;
+  let data = cv.toDataURL("image/jpeg", q);
+  while (data.length > 200000 && q > 0.3) {
+    q -= 0.1;
+    data = cv.toDataURL("image/jpeg", q);
+  }
+  cv.width = 1; cv.height = 1;
+  return data;
+}
+async function compressImage(file) {
+  const MAX = 700;
+  if (window.createImageBitmap) {
+    try {
+      /* ছবি ছোট সাইজেই ডিকোড হয়, তাই ফোনের মেমরি কম লাগে */
+      let bmp = await createImageBitmap(file, { resizeWidth: MAX, resizeQuality: "medium", imageOrientation: "from-image" });
+      if (bmp.height > MAX * 1.8) { bmp.close(); bmp = null; }
+      if (bmp) {
+        const sc = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+        const w = Math.round(bmp.width * sc), h = Math.round(bmp.height * sc);
+        const cv = document.createElement("canvas");
+        cv.width = w; cv.height = h;
+        cv.getContext("2d").drawImage(bmp, 0, 0, w, h);
+        bmp.close();
+        return finishCanvas(cv);
+      }
+    } catch (e) { /* পুরনো পদ্ধতিতে চেষ্টা */ }
+  }
+  return new Promise(function (resolve, reject) {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = function () {
+      const sc = Math.min(1, MAX / Math.max(img.width, img.height));
+      const w = Math.round(img.width * sc);
+      const h = Math.round(img.height * sc);
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      cv.getContext("2d").drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      img.src = "";
+      resolve(finishCanvas(cv));
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("ছবি পড়া যায়নি। আবার চেষ্টা করুন")); };
+    img.src = url;
+  });
+}
+
+/* ---------- আবেদনের খসড়া (পেজ রিলোড হলেও হারাবে না) ---------- */
+const DRAFT_IDS = ["aName", "aPhone", "aAddr", "aHusband", "aNewGroup", "aCashAmt", "aProdName", "aProdAmt"];
+function draftKey() { return "draft_" + (me ? me.uid : "x"); }
+function saveDraft() {
+  if (!me || aCustId) { return; }
+  try {
+    const d = { f: {}, p: photoData.slice(), cash: $("aCashOn").checked, prod: $("aProdOn").checked };
+    DRAFT_IDS.forEach(function (id) { d.f[id] = $(id).value; });
+    localStorage.setItem(draftKey(), JSON.stringify(d));
+  } catch (e) { /* ঠিক আছে */ }
+}
+function clearDraft() { try { localStorage.removeItem(draftKey()); } catch (e) { /* ঠিক আছে */ } }
+function restoreDraft() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(draftKey()) || "null"); } catch (e) { d = null; }
+  if (!d) { return false; }
+  DRAFT_IDS.forEach(function (id) { if (d.f && typeof d.f[id] === "string") { $(id).value = d.f[id]; } });
+  $("aCashOn").checked = !!d.cash; $("aProdOn").checked = !!d.prod;
+  $("aCashAmt").style.display = d.cash ? "block" : "none";
+  $("aProdName").style.display = d.prod ? "block" : "none";
+  $("aProdAmt").style.display = d.prod ? "block" : "none";
+  let any = false;
+  for (let i = 0; i < 3; i++) {
+    const x = d.p && d.p[i];
+    if (typeof x === "string" && x.indexOf("data:image/jpeg;base64,") === 0) {
+      photoData[i] = x; $("aPv" + (i + 1)).src = x; $("aPv" + (i + 1)).style.display = "block"; any = true;
+    }
+  }
+  return any || DRAFT_IDS.some(function (id) { return !!(d.f && d.f[id]); });
+}
+
+function imgEl(src, cls) {
+  if (typeof src !== "string" || src.indexOf("data:image/jpeg;base64,") !== 0) { return null; }
+  const im = document.createElement("img");
+  im.src = src;
+  if (cls) { im.className = cls; }
+  return im;
+}
+
+/* ---------- লগইন ---------- */
+$("loginBtn").onclick = async function () {
+  $("err").textContent = "";
+  try {
+    await signInWithEmailAndPassword(auth, $("email").value.trim(), $("pass").value);
+  } catch (e) {
+    $("err").textContent = "ইমেইল বা পাসওয়ার্ড ভুল হয়েছে। (" + e.code + ")";
+  }
+};
+$("logoutBtn").onclick = function () { signOut(auth); };
+
+/* ---------- ট্যাব ---------- */
+function showTab(w) {
+  $("dashPane").style.display = w === "d" ? "block" : "none";
+  $("reportPane").style.display = w === "r" ? "block" : "none";
+  $("applyPane").style.display = w === "a" ? "block" : "none";
+  $("groupsPane").style.display = w === "g" ? "block" : "none";
+  $("customersPane").style.display = w === "c" ? "block" : "none";
+  $("loansPane").style.display = w === "l" ? "block" : "none";
+  $("collectPane").style.display = w === "k" ? "block" : "none";
+  $("staffPane").style.display = w === "s" ? "block" : "none";
+  $("tabS").className = "tab" + (w === "s" ? " on" : "");
+  $("tabD").className = "tab" + (w === "d" ? " on" : "");
+  $("tabR").className = "tab" + (w === "r" ? " on" : "");
+  $("tabA").className = "tab" + (w === "a" ? " on" : "");
+  $("tabG").className = "tab" + (w === "g" ? " on" : "");
+  $("tabC").className = "tab" + (w === "c" ? " on" : "");
+  $("tabL").className = "tab" + (w === "l" ? " on" : "");
+  $("tabK").className = "tab" + (w === "k" ? " on" : "");
+  if (w === "r") { renderReport(); }
+  if (w === "a") { loadApplications(); }
+  if (w === "l") { openLoansTab(); }
+  if (w === "s") { renderStaffTab(); }
+}
+$("tabS").onclick = function () { showTab("s"); };
+$("tabD").onclick = function () { showTab("d"); };
+$("tabR").onclick = function () { showTab("r"); };
+$("tabA").onclick = function () { showTab("a"); };
+$("tabG").onclick = function () { showTab("g"); };
+$("tabC").onclick = function () { showTab("c"); };
+$("tabL").onclick = function () { showTab("l"); };
+$("tabK").onclick = function () { showTab("k"); };
+
+/* ---------- গ্রুপ ---------- */
+async function loadGroups() {
+  const docs = await scopedDocs("groups");
+  groupsCache = {};
+  docs.forEach(function (d) { groupsCache[d.id] = Object.assign({ id: d.id }, d.data()); });
+  let dl = "";
+  Object.keys(groupsCache).forEach(function (id) {
+    dl += '<option value="' + esc(groupsCache[id].name) + '">';
+  });
+  $("groupNames").innerHTML = dl;
+  renderGroupList();
+  updateGroupHint();
+  fillApplyGroups();
+}
+
+function renderGroupList() {
+  const arr = Object.keys(groupsCache).map(function (id) { return groupsCache[id]; });
+  arr.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+  const counts = {};
+  Object.keys(custCache).forEach(function (id) {
+    const gid = custCache[id].groupId;
+    counts[gid] = (counts[gid] || 0) + 1;
+  });
+  let html = "";
+  arr.forEach(function (g) {
+    html += '<div class="item"><b>' + esc(g.name) + "</b><br>কিস্তির দিন: " + esc(weekdayText(g)) +
+            "<br>কাস্টমার: " + (counts[g.id] || 0) + " জন";
+    if (isMgr() && typeof g.weekday !== "number") {
+      html += '<br><select data-gsel="' + esc(g.id) + '"><option value="">দিন নির্বাচন করুন</option>' +
+              '<option value="6">শনিবার</option><option value="0">রবিবার</option><option value="1">সোমবার</option>' +
+              '<option value="2">মঙ্গলবার</option><option value="3">বুধবার</option><option value="4">বৃহস্পতিবার</option>' +
+              '<option value="5">শুক্রবার</option></select>' +
+              '<button class="small" data-gsave="' + esc(g.id) + '">দিন সেভ করুন</button>';
+    }
+    html += "</div>";
+  });
+  $("groupList").innerHTML = html || "এখনো কোনো গ্রুপ নেই";
+}
+
+$("groupList").onclick = async function (e) {
+  const id = e.target && e.target.getAttribute ? e.target.getAttribute("data-gsave") : null;
+  if (!id) { return; }
+  const sel = document.querySelector('[data-gsel="' + id + '"]');
+  if (!sel || sel.value === "") { alert("আগে দিন বাছুন"); return; }
+  try {
+    await updateDoc(doc(db, "groups", id), { weekday: Number(sel.value) });
+    await loadGroups();
+    fillCollectGroups();
+  } catch (e2) { alert("ত্রুটি: " + e2.message); }
+};
+
+/* ---------- কাস্টমার ---------- */
+function findGroupByName(n) {
+  const k = String(n).trim().toLowerCase();
+  let found = null;
+  Object.keys(groupsCache).forEach(function (id) {
+    if (String(groupsCache[id].name).trim().toLowerCase() === k) { found = groupsCache[id]; }
+  });
+  return found;
+}
+function updateGroupHint() {
+  const n = $("cGroupName").value.trim();
+  if (!n) { $("cWeekWrap").style.display = "none"; $("cGroupHint").textContent = ""; return; }
+  const g = findGroupByName(n);
+  if (g) {
+    $("cWeekWrap").style.display = "none";
+    $("cGroupHint").textContent = "বিদ্যমান গ্রুপ। কিস্তির দিন: " + weekdayText(g);
+  } else {
+    $("cWeekWrap").style.display = "block";
+    $("cGroupHint").textContent = "নতুন গ্রুপ তৈরি হবে। কিস্তির দিন বেছে নিন।";
+  }
+}
+$("cGroupName").oninput = updateGroupHint;
+
+function resetCustForm() {
+  editCustId = null;
+  $("cName").value = ""; $("cPhone").value = ""; $("cAddr").value = "";
+  $("cGroupName").value = ""; $("cWeekday").value = "";
+  $("cTitle").textContent = "নতুন কাস্টমার";
+  $("addCustBtn").textContent = "কাস্টমার যোগ করুন";
+  $("cCancelBtn").style.display = "none";
+  updateGroupHint();
+}
+$("cCancelBtn").onclick = function () { resetCustForm(); };
+
+async function loadCustomers() {
+  const cdocs = await scopedDocs("customers");
+  const list = [];
+  custCache = {};
+  cdocs.forEach(function (d) {
+    const c = Object.assign({ id: d.id }, d.data());
+    list.push(c);
+    custCache[d.id] = c;
+  });
+  list.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+  let html = "";
+  let opt = '<option value="">কাস্টমার নির্বাচন করুন</option>';
+  list.forEach(function (c) {
+    const isAd = isMgr();
+    html += '<div class="item"><b>' + esc(c.name) + "</b> " +
+            (c.verified ? '<span class="green">✅ যাচাইকৃত</span>' : "⏳ যাচাই বাকি") +
+            "<br>📞 " + esc(c.phone) + "<br>📍 " + esc(c.address) +
+            (c.husbandName ? "<br>স্বামী: " + esc(c.husbandName) : "") +
+            "<br>গ্রুপ: " + esc(c.groupName) + (c.branchId ? " | ব্রাঞ্চ: " + esc(branchName(c.branchId)) : "") +
+            (isAd && !c.verified ? '<br><button class="small" data-edit="' + esc(c.id) + '">✏️ সম্পাদনা</button>' : "") +
+            (isAd ? '<br><button class="small out" data-print="' + esc(c.id) + '">🖨️ ছবি ও প্রিন্ট</button>' : "") +
+            "</div>";
+    opt += '<option value="' + esc(c.id) + '">' + esc(c.name) + " (" + esc(c.groupName) + ")" + (c.verified ? " ✅" : "") + "</option>";
+  });
+  $("custList").innerHTML = html || "এখনো কোনো কাস্টমার নেই";
+  renderGroupList();
+}
+
+$("custList").onclick = function (e) {
+  const t = e.target;
+  if (!t || !t.getAttribute) { return; }
+  const pid = t.getAttribute("data-print");
+  if (pid) { showPrint(pid); return; }
+  const id = t.getAttribute("data-edit");
+  if (!id) { return; }
+  const c = custCache[id];
+  if (!c || c.verified) { return; }
+  editCustId = id;
+  $("cName").value = c.name || "";
+  $("cPhone").value = c.phone || "";
+  $("cAddr").value = c.address || "";
+  $("cGroupName").value = c.groupName || "";
+  $("cTitle").textContent = "কাস্টমারের তথ্য সম্পাদনা";
+  $("addCustBtn").textContent = "তথ্য আপডেট করুন";
+  $("cCancelBtn").style.display = "block";
+  updateGroupHint();
+  window.scrollTo(0, 0);
+};
+
+$("addCustBtn").onclick = async function () {
+  const btn = $("addCustBtn");
+  const name = $("cName").value.trim();
+  const phone = $("cPhone").value.trim();
+  const address = $("cAddr").value.trim();
+  const gname = $("cGroupName").value.trim();
+  if (!name || !gname) { alert("কাস্টমারের নাম ও গ্রুপের নাম দিন"); return; }
+  if (!curBranch && !editCustId && Object.keys(branchesCache).length > 0) { alert("উপরে থেকে একটা নির্দিষ্ট ব্রাঞ্চ বাছুন, তারপর কাস্টমার যোগ করুন"); return; }
+
+  btn.disabled = true;
+  try {
+    let g = findGroupByName(gname);
+    let groupId, groupName;
+    if (g) {
+      groupId = g.id; groupName = g.name;
+    } else {
+      const wd = $("cWeekday").value;
+      if (wd === "") { alert("নতুন গ্রুপের কিস্তির দিন বাছুন"); btn.disabled = false; return; }
+      const ref = await addDoc(collection(db, "groups"), { name: gname, weekday: Number(wd), branchId: curBranch, branchName: branchName(curBranch), createdAt: serverTimestamp() });
+      groupId = ref.id; groupName = gname;
+      groupsCache[groupId] = { id: groupId, name: gname, weekday: Number(wd), branchId: curBranch };
+    }
+    if (editCustId) {
+      await updateDoc(doc(db, "customers", editCustId), { name: name, phone: phone, address: address, groupId: groupId, groupName: groupName });
+    } else {
+      await addDoc(collection(db, "customers"), {
+        name: name, phone: phone, address: address, groupId: groupId, groupName: groupName,
+        branchId: (groupsCache[groupId] && groupsCache[groupId].branchId) || curBranch, branchName: branchName((groupsCache[groupId] && groupsCache[groupId].branchId) || curBranch),
+        verified: false, createdAt: serverTimestamp()
+      });
+    }
+    resetCustForm();
+    await loadGroups();
+    await loadCustomers();
+    fillCollectGroups();
+  } catch (e) { alert("ত্রুটি: " + e.message); }
+  btn.disabled = false;
+};
+
+/* ---------- কাস্টমারের ছবি ও প্রিন্ট ---------- */
+async function showPrint(id) {
+  const c = custCache[id];
+  if (!c) { return; }
+  const area = $("printArea");
+  area.innerHTML = "";
+  let loansHtml = "";
+  Object.keys(loansCache).forEach(function (lid) {
+    const l = loansCache[lid];
+    if (l.customerId !== id) { return; }
+    const total = Number(l.totalPayable);
+    const paid = paidOf(lid);
+    loansHtml += "<div>" + esc(loanLabel(l)) + ": ঋণ " + esc(l.principal) + ", ফেরতযোগ্য " + total +
+                 ", জমা " + paid + ", বাকি " + (total - paid) + " টাকা</div>";
+  });
+  const h = document.createElement("div");
+  h.innerHTML = "<h3>" + esc(c.name) + "</h3>" +
+    "📞 " + esc(c.phone) + "<br>📍 " + esc(c.address) +
+    (c.husbandName ? "<br>স্বামী: " + esc(c.husbandName) : "") +
+    "<br>গ্রুপ: " + esc(c.groupName) +
+    (c.verifiedBy ? "<br>যাচাই করেছেন: " + esc(c.verifiedBy) : "") +
+    "<h4>লোন</h4>" + (loansHtml || "কোনো লোন নেই") + "<h4>ছবি</h4>";
+  area.appendChild(h);
+  if (c.lastAppId) {
+    try {
+      const ps = await getDocs(photoQuery(c.lastAppId, c.branchId));
+      const arr = [];
+      ps.forEach(function (d) { arr.push(d.data()); });
+      arr.sort(function (a, b) { return Number(a.slot) - Number(b.slot); });
+      arr.forEach(function (p) {
+        const im = imgEl(p.data, "pimg");
+        if (im) { area.appendChild(im); }
+      });
+      if (arr.length === 0) { area.appendChild(document.createTextNode("কোনো ছবি নেই")); }
+    } catch (e) { area.appendChild(document.createTextNode("ছবি লোড হয়নি: " + e.message)); }
+  } else {
+    area.appendChild(document.createTextNode("কোনো ছবি নেই"));
+  }
+  const b = document.createElement("div");
+  b.className = "noPrint";
+  b.innerHTML = '<button id="prBtn">প্রিন্ট করুন</button><button id="prClose" class="out">বন্ধ করুন</button>';
+  area.appendChild(b);
+  $("prBtn").onclick = function () { window.print(); };
+  $("prClose").onclick = function () { area.style.display = "none"; };
+  area.style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+/* ---------- আদায়ের তালিকা লোড ---------- */
+async function loadCollections() {
+  const kdocs = await scopedDocs("collections");
+  const all = [];
+  collByLoan = {};
+  kdocs.forEach(function (d) {
+    const c = Object.assign({ id: d.id }, d.data());
+    all.push(c);
+    if (!collByLoan[c.loanId]) { collByLoan[c.loanId] = []; }
+    collByLoan[c.loanId].push(c);
+  });
+  all.sort(function (a, b) {
+    return ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0);
+  });
+  let html = "";
+  all.slice(0, 30).forEach(function (c) {
+    html += '<div class="item"><b>' + esc(c.customerName) + "</b> — " + esc(c.amount) + " টাকা<br>" +
+            fmt(parseDate(c.collectionDate)) + " | আদায়কারী: " + esc(c.staffName) +
+            (c.note ? "<br>মন্তব্য: " + esc(c.note) : "") +
+            (typeof c.lat === "number" ? "<br>" + mapLink(c) : "") + "</div>";
+  });
+  $("colList").innerHTML = html || "এখনো কোনো আদায় নেই";
+}
+
+async function loadSubs() {
+  let docs;
+  if (isMgr()) {
+    docs = await scopedDocs("daySubmissions");
+  } else {
+    const snap = await getDocs(query(collection(db, "daySubmissions"), where("staffUid", "==", me.uid)));
+    docs = snap.docs;
+  }
+  subsCache = {};
+  docs.forEach(function (d) { subsCache[d.id] = d.data(); });
+  if (me.role === "manager") {
+    const own = await getDocs(query(collection(db, "daySubmissions"), where("staffUid", "==", me.uid)));
+    own.forEach(function (d) { subsCache[d.id] = d.data(); });
+  }
+}
+async function loadCash() {
+  cashCache = {};
+  if (!isMgr()) { return; }
+  const docs = await scopedDocs("cashReceipts");
+  docs.forEach(function (d) { cashCache[d.id] = d.data(); });
+}
+
+/* ---------- লোন ও লেজার ---------- */
+async function loadLoans() {
+  const ldocs = await scopedDocs("loans");
+  const list = [];
+  loansCache = {};
+  ldocs.forEach(function (d) {
+    const l = Object.assign({ id: d.id }, d.data());
+    list.push(l);
+    loansCache[d.id] = l;
+  });
+  list.sort(function (a, b) {
+    return ((b.createdAt && b.createdAt.seconds) || 0) - ((a.createdAt && a.createdAt.seconds) || 0);
+  });
+
+  let html = "";
+  list.forEach(function (l) {
+    const total = Number(l.totalPayable);
+    const paid = paidOf(l.id);
+    const remaining = total - paid;
+    const overdue = Math.max(0, dueTillToday(l) - paid);
+
+    let rows = "";
+    buildSchedule(l).forEach(function (s, i) {
+      rows += "<div>" + (i + 1) + ". " + fmt(s.date) + " (" + DAYS[s.date.getDay()] + ") — " + s.amount + " টাকা</div>";
+    });
+
+    let hist = "";
+    const arr = (collByLoan[l.id] || []).slice().sort(function (a, b) {
+      return String(a.collectionDate).localeCompare(String(b.collectionDate));
+    });
+    arr.forEach(function (c) {
+      hist += "<div>" + fmt(parseDate(c.collectionDate)) + " — " + esc(c.amount) + " টাকা (" + esc(c.staffName) + ")</div>";
+    });
+
+    const status = remaining <= 0 ? "✅ পরিশোধিত" : (overdue > 0 ? "⚠️ বকেয়া: " + overdue + " টাকা" : "✔️ নিয়মিত");
+
+    html += '<div class="item"><b>' + esc(l.customerName) + "</b> (" + esc(l.groupName) + ")<br>" +
+            "<b>" + esc(loanLabel(l)) + "</b><br>ঋণ: " + esc(l.principal) + " | ফেরতযোগ্য: " + total + " টাকা<br>" +
+            "জমা: " + paid + " | বাকি: " + remaining + " টাকা<br>" + status + "<br>" +
+            freqName(l.frequency) + " কিস্তি: " + esc(l.installmentAmount) + " টাকা × " + esc(l.installments) + " টি" +
+            "<details><summary>কিস্তির তারিখ</summary>" + rows + "</details>" +
+            "<details><summary>জমার ইতিহাস</summary>" + (hist || "এখনো কিছু জমা হয়নি") + "</details></div>";
+  });
+  $("loanList").innerHTML = html || "এখনো কোনো লোন নেই";
+  fillCollectGroups();
+  renderDashboard();
+}
+
+/* ---------- ডিসবার্সমেন্ট (লোন দেওয়া) ---------- */
+let disbCache = {};
+let waitCache = {};
+/* লোনের দিন থেকে প্রথম কিস্তির দিনের ন্যূনতম ব্যবধান (দিন) */
+const MIN_GAP = { weekly: 3, "14days": 5 };
+
+/* গ্রুপের ১৪ দিনের চক্রের প্রথম তারিখ (একবার ঠিক হলে আর বদলায় না) */
+function groupAnchor(g) {
+  if (!g) { return null; }
+  if (g.cycleAnchor) { return parseDate(g.cycleAnchor); }
+  let best = null;
+  Object.keys(loansCache).forEach(function (id) {
+    const l = loansCache[id];
+    if (l.groupId === g.id && l.frequency === "14days" && l.firstDueDate) {
+      if (!best || l.firstDueDate < best) { best = l.firstDueDate; }
+    }
+  });
+  return best ? parseDate(best) : null;
+}
+
+/* প্রথম কিস্তির প্রস্তাবিত তারিখ */
+function suggestFirst(g, freq, loanStr) {
+  const D = parseDate(loanStr);
+  const wd = (g && typeof g.weekday === "number") ? g.weekday : null;
+  if (freq === "weekly") {
+    if (wd === null) { return { date: null, msg: "গ্রুপের কিস্তির বার সেট নেই। তারিখ নিজে দিন।" }; }
+    return { date: nextWeekdayOnOrAfter(addDays(D, MIN_GAP.weekly), wd) };
+  }
+  if (freq === "monthly") {
+    if (wd === null) { return { date: null, msg: "গ্রুপের কিস্তির বার সেট নেই। তারিখ নিজে দিন।" }; }
+    return { date: nthWeekday(D.getFullYear(), D.getMonth() + 1, wd, MONTHLY_WEEK) };
+  }
+  const an = groupAnchor(g);
+  if (!an) {
+    return { date: null, msg: "এই গ্রুপে এখনো ১৪ দিনের চক্র নেই। অ্যাডমিন যে প্রথম তারিখ দেবেন সেটাই গ্রুপের স্থায়ী চক্র হবে।" };
+  }
+  const min = addDays(D, MIN_GAP["14days"]);
+  const diff = Math.round((min - an) / 86400000);
+  const k = Math.ceil(diff / 14);
+  return { date: addDays(an, k * 14) };
+}
+
+function remainingOf(l) { return Number(l.totalPayable) - paidOf(l.id); }
+
+/* ফোন নম্বর ধরে সারাংশ (অন্য ব্রাঞ্চ থেকে সতর্কতা ও পুরনো বাকির ব্লকের জন্য) */
+async function syncPhoneIndex(custId) {
+  try {
+    const c = custCache[custId];
+    if (!c || !c.branchId) { return; }
+    const dg = digitsOf(c.phone).slice(-10);
+    if (!dg) { return; }
+    let out = 0;
+    Object.keys(loansCache).forEach(function (id) {
+      const l = loansCache[id];
+      if (l.customerId === custId) { out += Math.max(0, Number(l.totalPayable) - paidOf(id)); }
+    });
+    await setDoc(doc(db, "phoneIndex", dg + "_" + custId), {
+      phone: dg, customerId: custId, name: c.name, branchId: c.branchId, branchName: branchName(c.branchId),
+      outstanding: out, updatedAt: serverTimestamp()
+    });
+  } catch (e) { /* সারাংশ সেভ না হলেও মূল কাজ চলবে */ }
+}
+async function otherBranchDues(c) {
+  const dg = digitsOf(c.phone).slice(-10);
+  if (dg.length < 6) { return []; }
+  const out = [];
+  try {
+    const sn = await getDocs(query(collection(db, "phoneIndex"), where("phone", "==", dg)));
+    sn.forEach(function (d) {
+      const x = d.data();
+      if (x.customerId !== c.id && Number(x.outstanding) > 0) { out.push(x); }
+    });
+  } catch (e) { /* পাওয়া না গেলে ব্লক করবে না */ }
+  return out;
+}
+function otherDuesText(list) {
+  return list.map(function (x) { return x.name + " (" + (x.branchName || branchName(x.branchId)) + "): " + x.outstanding + " টাকা বাকি"; }).join("\n");
+}
+function dueLoansOf(cid) {
+  return activeLoans().filter(function (l) { return l.customerId === cid; });
+}
+function dueLinesHtml(list) {
+  let h = "";
+  list.forEach(function (l) { h += "<div>• " + esc(loanLabel(l)) + ": " + remainingOf(l) + " টাকা বাকি</div>"; });
+  return h;
+}
+
+async function loadDisbursements() {
+  if (!me) { return; }
+  const ds = await scopedDocs("disbursements", [where("status", "==", "pending")]);
+  disbCache = {};
+  ds.forEach(function (d) { disbCache[d.id] = Object.assign({ id: d.id }, d.data()); });
+  const as = await scopedDocs("applications", [where("status", "==", "approved")]);
+  waitCache = {};
+  as.forEach(function (d) { waitCache[d.id] = Object.assign({ id: d.id }, d.data()); });
+  renderDisbursements();
+}
+
+async function openLoansTab() {
+  try {
+    await loadCustomers();
+    await loadCollections();
+    await loadLoans();
+    await loadDisbursements();
+  } catch (e) { alert("ত্রুটি: " + e.message); }
+}
+
+/* একটি লোনের অংশের ফর্ম (ক্যাশ বা প্রোডাক্ট) */
+function portionHtml(p, i, type, v) {
+  const lbl = type === "product" ? "🛋️ প্রোডাক্ট লোন" : "💵 ক্যাশ লোন";
+  const fr = v.frequency || "weekly";
+  let h = '<div class="photoSlot"><label><input type="checkbox" id="' + p + "_on" + i + '"' + (v.on === false ? "" : " checked") + "> <b>" + lbl + "</b> (এটি দেওয়া হবে)</label>";
+  if (type === "product") {
+    h += '<input id="' + p + "_pn" + i + '" placeholder="প্রোডাক্টের নাম" value="' + esc(v.productName || "") + '">';
+  }
+  h += '<input id="' + p + "_pr" + i + '" type="number" placeholder="' + (type === "product" ? "প্রোডাক্টের মূল্য (টাকা)" : "ঋণের পরিমাণ (টাকা)") + '" value="' + esc(v.principal || "") + '">' +
+       '<input id="' + p + "_tt" + i + '" type="number" placeholder="মোট ফেরতযোগ্য (টাকা)" value="' + esc(v.totalPayable || "") + '">' +
+       '<select id="' + p + "_fr" + i + '">' +
+       '<option value="weekly"' + (fr === "weekly" ? " selected" : "") + ">সাপ্তাহিক</option>" +
+       '<option value="14days"' + (fr === "14days" ? " selected" : "") + ">১৪ দিন</option>" +
+       '<option value="monthly"' + (fr === "monthly" ? " selected" : "") + ">মাসিক</option></select>" +
+       '<input id="' + p + "_ct" + i + '" type="number" placeholder="কিস্তির সংখ্যা" value="' + esc(v.installments || "") + '">' +
+       "<label>প্রথম কিস্তির তারিখ</label>" +
+       '<input id="' + p + "_fd" + i + '" type="date" value="' + esc(v.firstDueDate || "") + '">' +
+       '<div class="hint" id="' + p + "_hint" + i + '"></div></div>';
+  return h;
+}
+
+function refreshSuggest(p, i, g, setValue) {
+  const fr = $(p + "_fr" + i).value;
+  const ld = $(p + "_ld").value || todayStr();
+  const s = suggestFirst(g, fr, ld);
+  const hint = $(p + "_hint" + i);
+  if (s.date) {
+    hint.textContent = "প্রস্তাবিত প্রথম কিস্তি: " + fmt(s.date) + " (" + DAYS[s.date.getDay()] + ")";
+    if (setValue) { $(p + "_fd" + i).value = ymd(s.date); }
+  } else {
+    hint.textContent = s.msg || "";
+  }
+}
+function wireForm(p, n, g) {
+  for (let i = 0; i < n; i++) {
+    (function (k) {
+      $(p + "_fr" + k).onchange = function () { refreshSuggest(p, k, g, true); };
+      refreshSuggest(p, k, g, !$(p + "_fd" + k).value);
+    })(i);
+  }
+  $(p + "_ld").onchange = function () {
+    for (let i = 0; i < n; i++) { refreshSuggest(p, i, g, true); }
+  };
+}
+
+/* ফর্ম থেকে মান পড়া */
+function readForm(p, reqs, needDates) {
+  const loanDate = $(p + "_ld").value;
+  if (!loanDate) { throw new Error("ডিসবার্সের তারিখ দিন"); }
+  const items = [];
+  let onCount = 0;
+  reqs.forEach(function (r, i) {
+    const on = $(p + "_on" + i).checked;
+    const it = {
+      type: r.type, on: on, productName: "",
+      principal: Number($(p + "_pr" + i).value),
+      totalPayable: Number($(p + "_tt" + i).value),
+      frequency: $(p + "_fr" + i).value,
+      installments: Number($(p + "_ct" + i).value),
+      firstDueDate: $(p + "_fd" + i).value
+    };
+    if (r.type === "product") { it.productName = $(p + "_pn" + i).value.trim(); }
+    if (on) {
+      onCount++;
+      const nm = r.type === "product" ? "প্রোডাক্ট লোন" : "ক্যাশ লোন";
+      if (r.type === "product" && !it.productName) { throw new Error(nm + ": প্রোডাক্টের নাম দিন"); }
+      if (!(it.principal > 0) || !(it.totalPayable > 0)) { throw new Error(nm + ": ঋণ ও ফেরতযোগ্য টাকা সঠিকভাবে দিন"); }
+      if (!(it.installments >= 1) || it.installments % 1 !== 0) { throw new Error(nm + ": কিস্তির সংখ্যা সঠিকভাবে দিন"); }
+      if (needDates && !it.firstDueDate) { throw new Error(nm + ": প্রথম কিস্তির তারিখ দিন"); }
+    }
+    items.push(it);
+  });
+  if (onCount === 0) { throw new Error("অন্তত একটি লোন বাছুন"); }
+  return { loanDate: loanDate, items: items };
+}
+
+function itemsSummary(items) {
+  let h = "";
+  items.forEach(function (it) {
+    if (!it.on) { return; }
+    h += "<div>• " + (it.type === "product" ? "প্রোডাক্ট লোন (" + esc(it.productName) + ")" : "ক্যাশ লোন") +
+         ": ঋণ " + esc(it.principal) + " | ফেরতযোগ্য " + esc(it.totalPayable) + " | " +
+         freqName(it.frequency) + " " + esc(it.installments) + " কিস্তি" +
+         (it.firstDueDate ? " | প্রথম " + fmt(parseDate(it.firstDueDate)) : "") + "</div>";
+  });
+  return h;
+}
+
+function renderDisbursements() {
+  const pendingApps = {};
+  Object.keys(disbCache).forEach(function (id) { pendingApps[disbCache[id].appId] = true; });
+
+  let w = "";
+  Object.keys(waitCache).forEach(function (id) {
+    if (pendingApps[id]) { return; }
+    const a = waitCache[id];
+    const due = dueLoansOf(a.customerId);
+    w += '<div class="item"><b>' + esc(a.name) + "</b> (" + esc(a.groupName) + ")" + reqText(a) +
+         (due.length ? '<div class="warn">⛔ পুরনো লোনের বাকি আছে, আগে শূন্য করতে হবে:' + dueLinesHtml(due) + "</div>" : "") +
+         '<button class="small" data-disb="' + esc(id) + '"' + (due.length ? " disabled" : "") + ">ডিসবার্স এন্ট্রি দিন</button></div>";
+  });
+  $("dWaitList").innerHTML = w || "কোনো অনুমোদিত আবেদন অপেক্ষায় নেই";
+
+  const canApprove = isMgr();
+  const list = Object.keys(disbCache).map(function (id) { return disbCache[id]; }).filter(function (d) {
+    return canApprove || d.staffUid === me.uid;
+  });
+  list.sort(function (x, y) {
+    return ((y.createdAt && y.createdAt.seconds) || 0) - ((x.createdAt && x.createdAt.seconds) || 0);
+  });
+  let h = "";
+  list.forEach(function (d) {
+    h += '<div class="item"><b>' + esc(d.customerName) + "</b> (" + esc(d.groupName) + ")<br>এন্ট্রি দিয়েছেন: " +
+         esc(d.staffName) + " | " + esc(fmtTime(d.createdAt));
+    if (canApprove) {
+      const p = "ap" + d.id;
+      h += '<label>ডিসবার্সের তারিখ</label><input type="date" id="' + p + '_ld" value="' + esc(d.loanDate) + '">';
+      d.items.forEach(function (it, i) { h += portionHtml(p, i, it.type, it); });
+      h += '<button class="small green" data-dapprove="' + esc(d.id) + '">✅ অনুমোদন (লোন চালু)</button>' +
+           '<button class="small red" data-dreturn="' + esc(d.id) + '">↩️ ফেরত দিন</button>';
+    } else {
+      h += itemsSummary(d.items) + '<div class="hint">অ্যাডমিনের অনুমোদনের অপেক্ষায়</div>';
+    }
+    h += "</div>";
+  });
+  $("dPendList").innerHTML = h || "কোনো এন্ট্রি অপেক্ষায় নেই";
+
+  if (canApprove) {
+    list.forEach(function (d) {
+      wireForm("ap" + d.id, d.items.length, groupsCache[d.groupId] || null);
+    });
+  }
+}
+
+$("dWaitList").onclick = function (e) {
+  const id = e.target && e.target.getAttribute ? e.target.getAttribute("data-disb") : null;
+  if (id) { openDisbForm(id); }
+};
+$("dPendList").onclick = async function (e) {
+  const t = e.target;
+  if (!t || !t.getAttribute) { return; }
+  const ap = t.getAttribute("data-dapprove");
+  if (ap) { await approveDisb(ap, t); return; }
+  const rt = t.getAttribute("data-dreturn");
+  if (rt) { await returnDisb(rt, t); }
+};
+
+function closeDisbForm() {
+  $("dFormBox").style.display = "none";
+  $("dFormBody").innerHTML = "";
+}
+
+async function openDisbForm(appId) {
+  const a = waitCache[appId];
+  const c = a && custCache[a.customerId];
+  if (!c) { alert("কাস্টমারের তথ্য পাওয়া যায়নি। পাতা রিফ্রেশ করে আবার চেষ্টা করুন।"); return; }
+  const due = dueLoansOf(c.id);
+  if (due.length) { alert("পুরনো লোনের বাকি আছে। আগে আদায় এন্ট্রি দিয়ে শূন্য করুন।"); return; }
+  const od = await otherBranchDues(c);
+  if (od.length) { alert("এই ফোন নম্বরের কাস্টমারের অন্য ব্রাঞ্চে আগের লোনের টাকা বাকি আছে, তাই লোন দেওয়া যাবে না:\n" + otherDuesText(od)); return; }
+  const g = groupsCache[c.groupId] || null;
+  const reqs = a.requests || [];
+  let h = '<div class="info"><b>' + esc(c.name) + "</b> (" + esc(c.groupName) + ")<br>📞 " + esc(c.phone) +
+          "<br>কিস্তির দিন: " + esc(weekdayText(g)) + reqText(a) + "</div>" +
+          '<label>ডিসবার্সের তারিখ</label><input type="date" id="df_ld" value="' + todayStr() + '">';
+  reqs.forEach(function (r, i) {
+    h += portionHtml("df", i, r.type, { productName: r.products || "", principal: r.amount });
+  });
+  h += '<button id="df_save">এন্ট্রি জমা দিন</button><button id="df_cancel" class="out">বন্ধ করুন</button>' +
+       '<p class="warn">⚠️ জমা দেওয়ার পর আপনি বদলাতে পারবেন না। অ্যাডমিন যাচাই করে অনুমোদন দেবেন।</p>';
+  $("dFormBody").innerHTML = h;
+  $("dFormBox").style.display = "block";
+  wireForm("df", reqs.length, g);
+  $("df_cancel").onclick = closeDisbForm;
+  $("df_save").onclick = async function () {
+    const btn = $("df_save");
+    let data;
+    try { data = readForm("df", reqs, false); } catch (e) { alert(e.message); return; }
+    if (!confirm(c.name + " এর ডিসবার্সমেন্ট এন্ট্রি জমা দেবেন? জমার পর বদলানো যাবে না।")) { return; }
+    btn.disabled = true;
+    try {
+      await addDoc(collection(db, "disbursements"), {
+        appId: appId, customerId: c.id, customerName: c.name,
+        groupId: c.groupId, groupName: c.groupName,
+        branchId: c.branchId || a.branchId || "", branchName: c.branchName || a.branchName || "",
+        bizUid: a.bizUid || "", bizName: a.bizName || "অফিস",
+        loanDate: data.loanDate, items: data.items, status: "pending",
+        staffUid: me.uid, staffName: me.name, createdAt: serverTimestamp()
+      });
+      closeDisbForm();
+      await loadDisbursements();
+      alert("এন্ট্রি জমা হয়েছে ✅ অ্যাডমিনের অনুমোদনের অপেক্ষায়।");
+    } catch (e) { alert("ত্রুটি: " + e.message); btn.disabled = false; }
+  };
+  $("dFormBox").scrollIntoView();
+}
+
+async function approveDisb(id, btn) {
+  const d = disbCache[id];
+  if (!d) { return; }
+  const g = groupsCache[d.groupId] || null;
+  const p = "ap" + id;
+  let data;
+  try { data = readForm(p, d.items, true); } catch (e) { alert(e.message); return; }
+
+  const cu = custCache[d.customerId];
+  if (cu) {
+    const od = await otherBranchDues(cu);
+    if (od.length) { alert("অন্য ব্রাঞ্চে এই ফোন নম্বরের আগের লোনের টাকা বাকি আছে, তাই অনুমোদন করা যাবে না:\n" + otherDuesText(od)); return; }
+  }
+  const due = dueLoansOf(d.customerId);
+  if (due.length) { alert("এই কাস্টমারের পুরনো লোনের বাকি আছে, তাই অনুমোদন করা যাবে না:\n" + due.map(function (l) { return loanLabel(l) + ": " + remainingOf(l) + " টাকা"; }).join("\n")); return; }
+
+  const lines = [];
+  let anchorDate = null;
+  data.items.forEach(function (it) {
+    if (!it.on) { return; }
+    const nm = it.type === "product" ? "প্রোডাক্ট লোন" : "ক্যাশ লোন";
+    const fd = parseDate(it.firstDueDate);
+    lines.push(nm + ": " + it.principal + " টাকা, ফেরতযোগ্য " + it.totalPayable + ", " + freqName(it.frequency) + " " + it.installments + " কিস্তি, প্রথম " + fmt(fd) + " (" + DAYS[fd.getDay()] + ")");
+    if (it.frequency === "14days" && !groupAnchor(g)) {
+      if (!anchorDate) { anchorDate = it.firstDueDate; }
+    } else {
+      const s = suggestFirst(g, it.frequency, data.loanDate);
+      if (s.date && ymd(s.date) !== it.firstDueDate) {
+        lines.push("   ⚠️ " + nm + ": অ্যাপের প্রস্তাবিত তারিখ " + fmt(s.date) + ", আপনি দিয়েছেন " + fmt(fd));
+      }
+    }
+  });
+  let msg = d.customerName + " (" + d.groupName + ")\n" + lines.join("\n");
+  if (anchorDate) {
+    msg += "\n\n⚠️ এই গ্রুপের ১৪ দিনের চক্র " + fmt(parseDate(anchorDate)) + " থেকে শুরু হবে। এটা একবার ঠিক হলে আর বদলানো যাবে না।";
+  }
+  msg += "\n\nঅনুমোদন করলে লোন চালু হবে এবং আর বদলানো যাবে না। নিশ্চিত?";
+  if (!confirm(msg)) { return; }
+
+  btn.disabled = true;
+  try {
+    const batch = writeBatch(db);
+    const loanIds = [];
+    /* আগে এই কাস্টমারের কোনো লোন থাকলে (শোধ হয়ে গেলেও) এটা পুরনো কাস্টমারের লোন */
+    const isRepeat = Object.keys(loansCache).some(function (k) { return loansCache[k].customerId === d.customerId; });
+    data.items.forEach(function (it) {
+      if (!it.on) { return; }
+      const lref = doc(collection(db, "loans"));
+      loanIds.push(lref.id);
+      const loanData = {
+        customerId: d.customerId, customerName: d.customerName,
+        groupId: d.groupId, groupName: d.groupName,
+        loanType: it.type, productName: it.productName || "",
+        principal: it.principal, totalPayable: it.totalPayable,
+        installments: it.installments, installmentAmount: Math.floor(it.totalPayable / it.installments),
+        frequency: it.frequency, firstDueDate: it.firstDueDate,
+        loanDate: data.loanDate, disbursementId: id,
+        branchId: d.branchId || "", branchName: d.branchName || "",
+        bizUid: d.bizUid || "", bizName: d.bizName || "অফিস", isRepeat: isRepeat,
+        status: "active", createdAt: serverTimestamp()
+      };
+      if (it.frequency === "monthly") { loanData.scheduleMode = "nth"; loanData.monthlyWeek = MONTHLY_WEEK; }
+      batch.set(lref, loanData);
+    });
+    if (anchorDate && g) { batch.update(doc(db, "groups", g.id), { cycleAnchor: anchorDate }); }
+    batch.update(doc(db, "disbursements", id), {
+      status: "approved", items: data.items, loanDate: data.loanDate,
+      decidedBy: me.name, decidedAt: serverTimestamp(), loanIds: loanIds
+    });
+    batch.update(doc(db, "applications", d.appId), { status: "disbursed" });
+    await batch.commit();
+    await loadGroups();
+    await loadCustomers();
+    await loadCollections();
+    await loadLoans();
+    await syncPhoneIndex(d.customerId);
+    await loadDisbursements();
+    await loadApplications();
+    alert("লোন চালু হয়েছে ✅");
+  } catch (e) { alert("ত্রুটি: " + e.message); btn.disabled = false; }
+}
+
+async function returnDisb(id, btn) {
+  const d = disbCache[id];
+  if (!d) { return; }
+  if (!confirm(d.customerName + " এর এন্ট্রি ফেরত দেবেন? আবেদনটা আবার অপেক্ষার তালিকায় যাবে, নতুন এন্ট্রি দিতে হবে।")) { return; }
+  btn.disabled = true;
+  try {
+    await updateDoc(doc(db, "disbursements", id), { status: "returned", decidedBy: me.name, decidedAt: serverTimestamp() });
+    await loadDisbursements();
+  } catch (e) { alert("ত্রুটি: " + e.message); btn.disabled = false; }
+}
+
+/* ---------- আদায়: গ্রুপ → কাস্টমার → কিস্তি ---------- */
+function activeLoans() {
+  const out = [];
+  Object.keys(loansCache).forEach(function (id) {
+    const l = loansCache[id];
+    if (Number(l.totalPayable) - paidOf(id) > 0) { out.push(l); }
+  });
+  return out;
+}
+
+function fillCollectGroups() {
+  const arr = Object.keys(groupsCache).map(function (id) { return groupsCache[id]; });
+  arr.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+  let opt = '<option value="">গ্রুপ নির্বাচন করুন</option>';
+  arr.forEach(function (g) {
+    opt += '<option value="' + esc(g.id) + '">' + esc(g.name) + (typeof g.weekday === "number" ? " (" + DAYS[g.weekday] + ")" : "") + "</option>";
+  });
+  $("kGroup").innerHTML = opt;
+  $("kCust").innerHTML = '<option value="">আগে গ্রুপ নির্বাচন করুন</option>';
+  $("kLoan").innerHTML = "";
+  $("kLoanWrap").style.display = "none";
+  $("kInfo").style.display = "none";
+  $("kAmount").value = "";
+}
+
+$("kGroup").onchange = function () {
+  const gid = $("kGroup").value;
+  $("kLoanWrap").style.display = "none";
+  $("kInfo").style.display = "none";
+  $("kLoan").innerHTML = "";
+  $("kAmount").value = "";
+  if (!gid) {
+    $("kCust").innerHTML = '<option value="">আগে গ্রুপ নির্বাচন করুন</option>';
+    return;
+  }
+  const loanCount = {};
+  activeLoans().forEach(function (l) { loanCount[l.customerId] = (loanCount[l.customerId] || 0) + 1; });
+
+  const custs = [];
+  Object.keys(custCache).forEach(function (id) {
+    if (custCache[id].groupId === gid) { custs.push(custCache[id]); }
+  });
+  custs.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+
+  let opt = '<option value="">কাস্টমার নির্বাচন করুন (' + custs.length + " জন)</option>";
+  custs.forEach(function (c) {
+    opt += '<option value="' + esc(c.id) + '">' + esc(c.name) + (loanCount[c.id] > 0 ? "" : " — (চালু লোন নেই)") + "</option>";
+  });
+  if (custs.length === 0) { opt = '<option value="">এই গ্রুপে কোনো কাস্টমার নেই</option>'; }
+  $("kCust").innerHTML = opt;
+};
+
+$("kCust").onchange = function () {
+  const cid = $("kCust").value;
+  $("kInfo").style.display = "none";
+  $("kAmount").value = "";
+  $("kLoan").innerHTML = "";
+  $("kLoanWrap").style.display = "none";
+  if (!cid) { return; }
+  const ls = activeLoans().filter(function (l) { return l.customerId === cid; });
+  if (ls.length === 0) {
+    $("kInfo").innerHTML = "এই কাস্টমারের কোনো চালু লোন নেই। অ্যাডমিন লোন দিলে এখানে কিস্তি দেখাবে।";
+    $("kInfo").style.display = "block";
+    return;
+  }
+  let opt = "";
+  ls.forEach(function (l) {
+    opt += '<option value="' + esc(l.id) + '">' + esc(loanLabel(l)) + " | ঋণ " + esc(l.principal) + " | বাকি " + (Number(l.totalPayable) - paidOf(l.id)) + "</option>";
+  });
+  $("kLoan").innerHTML = opt;
+  $("kLoanWrap").style.display = ls.length > 1 ? "block" : "none";
+  showInfo();
+};
+
+$("kLoan").onchange = function () { showInfo(); };
+
+function showInfo() {
+  const l = loansCache[$("kLoan").value];
+  if (!l) { $("kInfo").style.display = "none"; return; }
+  const total = Number(l.totalPayable);
+  const paid = paidOf(l.id);
+  const remaining = total - paid;
+  const overdue = Math.max(0, dueTillToday(l) - paid);
+  $("kInfo").innerHTML =
+    '<span class="emi"><b>কিস্তি (EMI): ' + esc(l.installmentAmount) + " টাকা</b></span> (" + freqName(l.frequency) + ")<br>" +
+    "ফেরতযোগ্য: " + total + " | জমা: " + paid + "<br>" +
+    "বাকি: " + remaining + " টাকা<br>" +
+    "আজ পর্যন্ত বকেয়া: " + overdue + " টাকা";
+  $("kInfo").style.display = "block";
+  $("kAmount").value = Math.min(Number(l.installmentAmount), remaining);
+}
+
+$("addColBtn").onclick = async function () {
+  const btn = $("addColBtn");
+  const loanId = $("kLoan").value;
+  const amount = Number($("kAmount").value);
+  const date = $("kDate").value;
+  const note = $("kNote").value.trim();
+
+  if (!loanId) { alert("আগে গ্রুপ ও চালু লোন আছে এমন কাস্টমার নির্বাচন করুন"); return; }
+  if (!(amount > 0)) { alert("আদায়ের পরিমাণ সঠিকভাবে দিন"); return; }
+  if (!date) { alert("তারিখ দিন"); return; }
+  if (!isAdmin() && subsCache[date + "_" + me.uid]) {
+    alert("এই তারিখের হিসাব আপনি জমা দিয়ে দিয়েছেন। নতুন এন্ট্রি দেওয়া যাবে না।");
+    return;
+  }
+
+  const l = loansCache[loanId];
+  const remaining = Number(l.totalPayable) - paidOf(loanId);
+  if (amount > remaining) { alert("বাকির চেয়ে বেশি এন্ট্রি দেওয়া যাবে না। বাকি আছে: " + remaining + " টাকা"); return; }
+
+  if (!confirm(l.customerName + " এর কাছ থেকে " + amount + " টাকা আদায়। এন্ট্রি দেওয়ার পর বদলানো যাবে না। নিশ্চিত?")) { return; }
+
+  btn.disabled = true;
+  try {
+    const loc = await getLocation();
+    await addDoc(collection(db, "collections"), {
+      loanId: loanId,
+      customerId: l.customerId, customerName: l.customerName,
+      groupId: l.groupId, groupName: l.groupName,
+      branchId: l.branchId || "", branchName: l.branchName || "",
+      amount: amount, collectionDate: date, note: note,
+      lat: loc.lat, lng: loc.lng, acc: loc.acc,
+      staffUid: me.uid, staffName: me.name,
+      createdAt: serverTimestamp()
+    });
+    $("kNote").value = "";
+    await loadCollections();
+    await loadLoans();
+    await syncPhoneIndex(l.customerId);
+    updateSubmitInfo();
+    alert("আদায় এন্ট্রি সম্পন্ন হয়েছে ✅");
+  } catch (e) {
+    alert("ত্রুটি: " + e.message);
+  }
+  btn.disabled = false;
+};
+
+/* ---------- দিনের হিসাব জমা (স্টাফ) ---------- */
+function myDayTotals(dStr) {
+  let total = 0, count = 0;
+  Object.keys(collByLoan).forEach(function (lid) {
+    collByLoan[lid].forEach(function (c) {
+      if (String(c.collectionDate) === dStr && c.staffUid === me.uid) {
+        total += Number(c.amount);
+        count++;
+      }
+    });
+  });
+  return { total: total, count: count };
+}
+function updateSubmitInfo() {
+  if (!me) { return; }
+  const dStr = $("sDate").value || todayStr();
+  const t = myDayTotals(dStr);
+  const done = !!subsCache[dStr + "_" + me.uid];
+  $("sInfo").innerHTML = "আপনি এই তারিখে আদায় করেছেন: <b>" + t.total + " টাকা</b> (" + t.count + "টি এন্ট্রি)" +
+    (done ? '<br><span class="green">✅ দিনের হিসাব জমা দেওয়া হয়েছে</span>' : "");
+  $("subBtn").disabled = done;
+}
+$("sDate").onchange = updateSubmitInfo;
+
+$("subBtn").onclick = async function () {
+  const btn = $("subBtn");
+  const dStr = $("sDate").value;
+  if (!dStr) { alert("তারিখ দিন"); return; }
+  const id = dStr + "_" + me.uid;
+  if (subsCache[id]) { return; }
+  const t = myDayTotals(dStr);
+  if (!confirm(fmt(parseDate(dStr)) + " তারিখে আপনার আদায়: " + t.total + " টাকা (" + t.count + "টি এন্ট্রি)।\nজমা দিলে এই তারিখে আর এন্ট্রি দেওয়া যাবে না। নিশ্চিত?")) { return; }
+  btn.disabled = true;
+  try {
+    const data = { date: dStr, staffUid: me.uid, staffName: me.name, branchId: curBranch || ((me.branchIds || [])[0] || ""), total: t.total, entries: t.count, createdAt: serverTimestamp() };
+    await setDoc(doc(db, "daySubmissions", id), data);
+    subsCache[id] = data;
+    updateSubmitInfo();
+    alert("দিনের হিসাব জমা হয়েছে ✅");
+  } catch (e) {
+    alert("ত্রুটি: " + e.message);
+    btn.disabled = false;
+  }
+};
+
+/* ---------- আবেদন (স্টাফ) ---------- */
+let aCustId = null;
+const photoData = [null, null, null];
+
+function applyBranch() {
+  if (curBranch) { return curBranch; }
+  const v = $("aBranch").value;
+  return v || "";
+}
+function fillApplyBranches() {
+  const ids = myBranchIds();
+  let opt = "";
+  ids.forEach(function (id) { opt += '<option value="' + esc(id) + '">' + esc(branchName(id)) + "</option>"; });
+  const keep = $("aBranch").value;
+  $("aBranch").innerHTML = opt;
+  if (keep && ids.indexOf(keep) >= 0) { $("aBranch").value = keep; }
+  $("aBranchWrap").style.display = (!curBranch && ids.length > 1) ? "block" : "none";
+}
+$("aBranch").onchange = function () { fillApplyGroups(); fillBiz(); };
+
+/* ব্যবসা কার নামে যাবে তার তালিকা */
+function fillBiz(sel) {
+  const b = applyBranch();
+  const keep = sel !== undefined ? sel : $("aBiz").value;
+  let opt = '<option value="">— বাছুন —</option><option value="__office">অফিস / কারও নয়</option>';
+  const seen = {};
+  const list = Object.keys(usersCache).map(function (u) { return usersCache[u]; });
+  list.sort(function (x, y) { return String(x.name).localeCompare(String(y.name)); });
+  list.forEach(function (u) {
+    if (u.active === false || u.role === "admin") { return; }
+    const inB = !b || (u.branchIds || []).indexOf(b) >= 0;
+    if (!inB && u.uid !== me.uid) { return; }
+    seen[u.uid] = true;
+    opt += '<option value="' + esc(u.uid) + '">' + esc(u.name) + "</option>";
+  });
+  if (!seen[me.uid] && me.role !== "admin") { opt += '<option value="' + esc(me.uid) + '">' + esc(me.name) + "</option>"; }
+  $("aBiz").innerHTML = opt;
+  if (keep) { $("aBiz").value = keep; }
+}
+function bizOptionsHtml(selUid, branchId) {
+  let opt = '<option value="__office"' + (!selUid ? " selected" : "") + ">অফিস / কারও নয়</option>";
+  Object.keys(usersCache).map(function (u) { return usersCache[u]; }).forEach(function (u) {
+    if (u.active === false || u.role === "admin") { return; }
+    if (branchId && (u.branchIds || []).indexOf(branchId) < 0) { return; }
+    opt += '<option value="' + esc(u.uid) + '"' + (u.uid === selUid ? " selected" : "") + ">" + esc(u.name) + "</option>";
+  });
+  return opt;
+}
+
+function fillApplyGroups() {
+  const ab = applyBranch();
+  const arr = Object.keys(groupsCache).map(function (id) { return groupsCache[id]; }).filter(function (g) { return (g.branchId || "") === ab || (!ab); });
+  arr.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+  let opt = '<option value="">গ্রুপ নির্বাচন করুন</option>';
+  arr.forEach(function (g) { opt += '<option value="' + esc(g.id) + '">' + esc(g.name) + "</option>"; });
+  opt += '<option value="__new">➕ নতুন গ্রুপ (অ্যাডমিন ঠিক করবে)</option>';
+  const keep = $("aGroup").value;
+  $("aGroup").innerHTML = opt;
+  if (aCustId && custCache[aCustId]) { $("aGroup").value = custCache[aCustId].groupId; }
+  else if (keep) { $("aGroup").value = keep; }
+}
+$("aGroup").onchange = function () {
+  $("aNewGroup").style.display = $("aGroup").value === "__new" ? "block" : "none";
+};
+$("aCashOn").onchange = function () { $("aCashAmt").style.display = $("aCashOn").checked ? "block" : "none"; };
+$("aProdOn").onchange = function () {
+  const on = $("aProdOn").checked;
+  $("aProdName").style.display = on ? "block" : "none";
+  $("aProdAmt").style.display = on ? "block" : "none";
+};
+
+function digitsOf(p) { return String(p || "").replace(/\D/g, ""); }
+function findMatches(q) {
+  const s = String(q || "").trim().toLowerCase();
+  const dg = digitsOf(s);
+  const out = [];
+  if (s.length < 2) { return out; }
+  Object.keys(custCache).forEach(function (id) {
+    const c = custCache[id];
+    const nm = String(c.name || "").toLowerCase().indexOf(s) >= 0;
+    const ph = dg.length >= 4 && digitsOf(c.phone).indexOf(dg) >= 0;
+    if (nm || ph) { out.push(c); }
+  });
+  return out.slice(0, 8);
+}
+function oldLoansHtml(cid) {
+  let h = "";
+  activeLoans().forEach(function (l) {
+    if (l.customerId !== cid) { return; }
+    h += "<div>• " + esc(loanLabel(l)) + ": এখনো বাকি <b>" + (Number(l.totalPayable) - paidOf(l.id)) + " টাকা</b></div>";
+  });
+  return h || "<div>পুরনো কোনো চালু লোন নেই</div>";
+}
+function matchListHtml(list) {
+  let h = "";
+  list.forEach(function (c) {
+    h += '<div class="item"><b>' + esc(c.name) + "</b> — " + esc(c.phone) + "<br>গ্রুপ: " + esc(c.groupName) +
+         oldLoansHtml(c.id) +
+         '<button class="small" data-pick="' + esc(c.id) + '">এই কাস্টমারের নতুন আবেদন</button></div>';
+  });
+  return h;
+}
+$("aSearch").oninput = function () {
+  $("aMatches").innerHTML = matchListHtml(findMatches($("aSearch").value));
+};
+let dupTimer = null;
+async function crossBranchDup(dg) {
+  const box = $("aDupX");
+  if (dg.length < 10) { box.innerHTML = ""; return; }
+  try {
+    const sn = await getDocs(query(collection(db, "phoneIndex"), where("phone", "==", dg)));
+    let h = "";
+    sn.forEach(function (d) {
+      const x = d.data();
+      if (custCache[x.customerId]) { return; }
+      h += '<div class="item">👤 <b>' + esc(x.name) + "</b> — ব্রাঞ্চ: " + esc(x.branchName || branchName(x.branchId)) +
+           (Number(x.outstanding) > 0 ? '<br><span class="warn">আগের লোনের বাকি: ' + esc(x.outstanding) + " টাকা</span>" : "<br>আগের লোনের কোনো বাকি নেই") + "</div>";
+    });
+    box.innerHTML = h ? '<div class="dup">⚠️ এই ফোন নম্বর অন্য ব্রাঞ্চে আগে থেকেই নিবন্ধিত আছে। আবেদন করা যাবে, কিন্তু আগের লোনের টাকা বাকি থাকলে নতুন লোন দেওয়া যাবে না।' + h + "</div>" : "";
+  } catch (e) { box.innerHTML = ""; }
+}
+$("aPhone").oninput = function () {
+  if (aCustId) { return; }
+  const dg = digitsOf($("aPhone").value).slice(-10);
+  clearTimeout(dupTimer);
+  dupTimer = setTimeout(function () { crossBranchDup(dg); }, 500);
+  if (dg.length < 6) { $("aDup").innerHTML = ""; return; }
+  const list = [];
+  Object.keys(custCache).forEach(function (id) {
+    if (digitsOf(custCache[id].phone).slice(-10) === dg) { list.push(custCache[id]); }
+  });
+  $("aDup").innerHTML = list.length
+    ? '<div class="dup">⚠️ এই ফোন নম্বরে আগে থেকেই কাস্টমার আছে। পুরনো কাস্টমারেই আবেদন করবেন নাকি নতুন করে যোগ করবেন, আপনি ঠিক করুন।' + matchListHtml(list) + "</div>"
+    : "";
+};
+function onPick(e) {
+  const id = e.target && e.target.getAttribute ? e.target.getAttribute("data-pick") : null;
+  if (!id || !custCache[id]) { return; }
+  pickCustomer(id);
+}
+$("aMatches").onclick = onPick;
+$("aDup").onclick = onPick;
+
+function pickCustomer(id) {
+  const c = custCache[id];
+  aCustId = id;
+  $("aName").value = c.name || "";
+  $("aPhone").value = c.phone || "";
+  $("aAddr").value = c.address || "";
+  $("aHusband").value = c.husbandName || "";
+  if (c.branchId && !curBranch) { $("aBranch").value = c.branchId; }
+  $("aBranch").disabled = true;
+  fillApplyGroups();
+  fillBiz();
+  $("aGroup").value = c.groupId;
+  $("aGroup").disabled = true;
+  $("aNewGroup").style.display = "none";
+  $("aSearch").value = "";
+  $("aMatches").innerHTML = "";
+  $("aDup").innerHTML = "";
+  $("aSelInfo").innerHTML = "<b>পুরনো কাস্টমার:</b> " + esc(c.name) + " (" + esc(c.groupName) + ")" + oldLoansHtml(id) +
+    '<div class="hint">ফোন বা ঠিকানা বদলাতে পারেন। নতুন ছবি তুলতে হবে। গ্রুপ বদলাতে অ্যাডমিনকে বলুন।</div>' +
+    '<button class="small out" id="aUnpick">নতুন কাস্টমার হিসেবে করুন</button>';
+  $("aSelInfo").style.display = "block";
+  $("aUnpick").onclick = function () { clearApplyForm(); };
+}
+
+function clearApplyForm() {
+  aCustId = null;
+  clearDraft();
+  ["aSearch", "aName", "aPhone", "aAddr", "aHusband", "aNewGroup", "aCashAmt", "aProdName", "aProdAmt"].forEach(function (id) { $(id).value = ""; });
+  $("aMatches").innerHTML = ""; $("aDup").innerHTML = "";
+  $("aSelInfo").style.display = "none";
+  $("aGroup").disabled = false; $("aGroup").value = "";
+  $("aBranch").disabled = false; $("aBiz").value = ""; $("aDupX").innerHTML = "";
+  $("aNewGroup").style.display = "none";
+  $("aCashOn").checked = false; $("aProdOn").checked = false;
+  $("aCashAmt").style.display = "none"; $("aProdName").style.display = "none"; $("aProdAmt").style.display = "none";
+  for (let i = 1; i <= 3; i++) {
+    photoData[i - 1] = null;
+    $("aPh" + i).value = "";
+    $("aPv" + i).style.display = "none";
+  }
+}
+
+function setupPhoto(i) {
+  async function handle(inp) {
+    const f = inp.files && inp.files[0];
+    if (!f) { return; }
+    try {
+      const data = await compressImage(f);
+      photoData[i - 1] = data;
+      $("aPv" + i).src = data;
+      $("aPv" + i).style.display = "block";
+      saveDraft();
+    } catch (e) { alert(e.message); }
+    inp.value = "";
+  }
+  $("aCamB" + i).onclick = function () { $("aPc" + i).click(); };
+  $("aGalB" + i).onclick = function () { $("aPh" + i).click(); };
+  $("aPc" + i).onchange = function () { handle($("aPc" + i)); };
+  $("aPh" + i).onchange = function () { handle($("aPh" + i)); };
+}
+setupPhoto(1); setupPhoto(2); setupPhoto(3);
+DRAFT_IDS.forEach(function (id) { $(id).addEventListener("input", saveDraft); });
+$("aCashOn").addEventListener("change", saveDraft);
+$("aProdOn").addEventListener("change", saveDraft);
+
+$("aSubmit").onclick = async function () {
+  const btn = $("aSubmit");
+  const name = $("aName").value.trim();
+  const phone = $("aPhone").value.trim();
+  const address = $("aAddr").value.trim();
+  const husband = $("aHusband").value.trim();
+  const gsel = $("aGroup").value;
+  const newGroup = $("aNewGroup").value.trim();
+
+  if (!name || !phone || !address) { alert("নাম, ফোন ও ঠিকানা দিন"); return; }
+  if (!gsel) { alert("গ্রুপ নির্বাচন করুন"); return; }
+  const bizSel = $("aBiz").value;
+  if (!bizSel) { alert("এই ব্যবসা কার নামে যাবে বাছুন (অফিস হলে \"অফিস / কারও নয়\")"); return; }
+  const brId = aCustId && custCache[aCustId] ? (custCache[aCustId].branchId || "") : applyBranch();
+  if (!brId && !isAdmin()) { alert("ব্রাঞ্চ ঠিক নেই। অ্যাডমিনের সাথে যোগাযোগ করুন।"); return; }
+  const bizName = bizSel === "__office" ? "অফিস" : ((usersCache[bizSel] && usersCache[bizSel].name) || me.name);
+  if (gsel === "__new" && !newGroup) { alert("নতুন গ্রুপের নাম লিখুন"); return; }
+
+  const requests = [];
+  if ($("aCashOn").checked) {
+    const amt = Number($("aCashAmt").value);
+    if (!(amt > 0)) { alert("ক্যাশ লোনের পরিমাণ দিন"); return; }
+    requests.push({ type: "cash", amount: amt });
+  }
+  if ($("aProdOn").checked) {
+    const pn = $("aProdName").value.trim();
+    const pa = Number($("aProdAmt").value);
+    if (!pn || !(pa > 0)) { alert("প্রোডাক্টের নাম ও মূল্য দিন"); return; }
+    requests.push({ type: "product", products: pn, amount: pa });
+  }
+  if (requests.length === 0) { alert("কী লোন চান তা বাছুন (ক্যাশ বা প্রোডাক্ট)"); return; }
+  if (!photoData[0]) { alert("কাস্টমারের ছবি তুলুন"); return; }
+
+  let groupId = "", groupName = "", newGroupName = "";
+  if (gsel === "__new") {
+    const ex = findGroupByName(newGroup);
+    if (ex) { groupId = ex.id; groupName = ex.name; } else { newGroupName = newGroup; }
+  } else {
+    groupId = gsel; groupName = (groupsCache[gsel] && groupsCache[gsel].name) || "";
+  }
+
+  if (!confirm(name + " এর লোন আবেদন জমা দেবেন? জমার পর বদলানো যাবে না।")) { return; }
+
+  btn.disabled = true;
+  try {
+    const loc = await getLocation();
+    const appRef = doc(collection(db, "applications"));
+    const batch = writeBatch(db);
+    batch.set(appRef, {
+      customerId: aCustId || "",
+      name: name, phone: phone, address: address, husbandName: husband,
+      groupId: groupId, groupName: groupName, newGroupName: newGroupName,
+      branchId: brId, branchName: branchName(brId),
+      bizUid: bizSel === "__office" ? "" : bizSel, bizName: bizName,
+      requests: requests, status: "pending",
+      lat: loc.lat, lng: loc.lng, acc: loc.acc,
+      staffUid: me.uid, staffName: me.name,
+      createdAt: serverTimestamp()
+    });
+    for (let i = 0; i < 3; i++) {
+      if (photoData[i]) {
+        batch.set(doc(db, "appPhotos", appRef.id + "_" + (i + 1)), {
+          appId: appRef.id, slot: i + 1, branchId: brId, data: photoData[i], createdAt: serverTimestamp()
+        });
+      }
+    }
+    await batch.commit();
+    clearApplyForm();
+    await loadApplications();
+    alert("আবেদন জমা হয়েছে ✅");
+  } catch (e) { alert("ত্রুটি: " + e.message); }
+  btn.disabled = false;
+};
+
+/* ---------- আবেদনের তালিকা ও অ্যাডমিনের যাচাই ---------- */
+async function loadApplications() {
+  if (!me) { return; }
+  const adocs = isMgr() ? await scopedDocs("applications") : await scopedDocs("applications", [where("staffUid", "==", me.uid)]);
+  appsCache = {};
+  adocs.forEach(function (d) { appsCache[d.id] = Object.assign({ id: d.id }, d.data()); });
+  renderApplications();
+}
+$("aFilter").onchange = renderApplications;
+
+function reqText(a) {
+  let h = "";
+  (a.requests || []).forEach(function (r) {
+    h += "<div>• " + (r.type === "product" ? "প্রোডাক্ট লোন: " + esc(r.products) : "ক্যাশ লোন") + " — " + esc(r.amount) + " টাকা</div>";
+  });
+  return h;
+}
+
+function renderApplications() {
+  const f = $("aFilter").value;
+  const arr = Object.keys(appsCache).map(function (id) { return appsCache[id]; }).filter(function (a) {
+    return f === "all" || a.status === f;
+  });
+  arr.sort(function (x, y) {
+    return ((y.createdAt && y.createdAt.seconds) || 0) - ((x.createdAt && x.createdAt.seconds) || 0);
+  });
+  $("aListTitle").textContent = isMgr() ? "সব আবেদন" : "আমার আবেদন";
+  let html = "";
+  arr.forEach(function (a) {
+    const pill = a.status === "disbursed" ? '<span class="pill appr">লোন চালু</span>' : a.status === "approved" ? '<span class="pill appr">অনুমোদিত</span>'
+      : a.status === "rejected" ? '<span class="pill rej">বাতিল</span>' : '<span class="pill pend">অপেক্ষায়</span>';
+    html += '<div class="item"><b>' + esc(a.name) + "</b> " + pill + "<br>" +
+      "📞 " + esc(a.phone) + "<br>📍 " + esc(a.address) +
+      (a.husbandName ? "<br>স্বামী: " + esc(a.husbandName) : "") +
+      "<br>গ্রুপ: " + (a.newGroupName ? "নতুন — " + esc(a.newGroupName) : esc(a.groupName)) +
+      (a.customerId ? " (পুরনো কাস্টমার)" : "") +
+      reqText(a) +
+      (a.branchId ? "ব্রাঞ্চ: " + esc(a.branchName || branchName(a.branchId)) + "<br>" : "") +
+      "ব্যবসা কার নামে: <b>" + esc(a.bizName || "অফিস") + "</b><br>" +
+      "আবেদনকারী: " + esc(a.staffName) + " | " + esc(fmtTime(a.createdAt)) + "<br>" + mapLink(a) +
+      (a.decidedBy ? "<br>সিদ্ধান্ত: " + esc(a.decidedBy) : "") +
+      '<div id="ph_' + esc(a.id) + '"></div>' +
+      '<button class="small out" data-photos="' + esc(a.id) + '">🖼️ ছবি দেখুন</button>';
+    if (isMgr() && a.status === "pending") {
+      html += '<label>ব্যবসা কার নামে (বদলাতে পারেন)</label><select id="biz_' + esc(a.id) + '">' + bizOptionsHtml(a.bizUid || "", a.branchId) + "</select>";
+      if (a.newGroupName && !a.customerId) {
+        html += '<label>নতুন গ্রুপ "' + esc(a.newGroupName) + '" এর কিস্তির দিন</label>' +
+          '<select id="wd_' + esc(a.id) + '"><option value="">দিন নির্বাচন করুন</option>' +
+          '<option value="6">শনিবার</option><option value="0">রবিবার</option><option value="1">সোমবার</option>' +
+          '<option value="2">মঙ্গলবার</option><option value="3">বুধবার</option><option value="4">বৃহস্পতিবার</option>' +
+          '<option value="5">শুক্রবার</option></select>';
+      }
+      html += '<br><button class="small green" data-approve="' + esc(a.id) + '">✅ অনুমোদন</button>' +
+              '<button class="small red" data-reject="' + esc(a.id) + '">❌ বাতিল</button>';
+    }
+    html += "</div>";
+  });
+  $("aList").innerHTML = html || "কোনো আবেদন নেই";
+}
+
+$("aList").onclick = async function (e) {
+  const t = e.target;
+  if (!t || !t.getAttribute) { return; }
+  const pid = t.getAttribute("data-photos");
+  if (pid) { await showAppPhotos(pid); return; }
+  const ap = t.getAttribute("data-approve");
+  if (ap) { await approveApp(ap, t); return; }
+  const rj = t.getAttribute("data-reject");
+  if (rj) { await rejectApp(rj, t); }
+};
+
+async function showAppPhotos(id) {
+  const box = $("ph_" + id);
+  if (!box) { return; }
+  box.innerHTML = "লোড হচ্ছে...";
+  try {
+    const ps = await getDocs(photoQuery(id, appsCache[id] && appsCache[id].branchId));
+    const arr = [];
+    ps.forEach(function (d) { arr.push(d.data()); });
+    arr.sort(function (a, b) { return Number(a.slot) - Number(b.slot); });
+    box.innerHTML = "";
+    arr.forEach(function (p) {
+      const im = imgEl(p.data, "pimg");
+      if (im) { box.appendChild(im); }
+    });
+    if (arr.length === 0) { box.textContent = "কোনো ছবি নেই (মুছে গেছে)"; }
+  } catch (e) { box.textContent = "ছবি লোড হয়নি: " + e.message; }
+}
+
+async function approveApp(id, btn) {
+  const a = appsCache[id];
+  if (!a || a.status !== "pending") { return; }
+  let groupId = a.groupId, groupName = a.groupName;
+  const batch = writeBatch(db);
+  if (!a.customerId && a.newGroupName) {
+    const ex = findGroupByName(a.newGroupName);
+    if (ex) {
+      groupId = ex.id; groupName = ex.name;
+    } else {
+      const sel = $("wd_" + id);
+      if (!sel || sel.value === "") { alert("নতুন গ্রুপের কিস্তির দিন বাছুন"); return; }
+      const gref = doc(collection(db, "groups"));
+      batch.set(gref, { name: a.newGroupName, weekday: Number(sel.value), branchId: a.branchId || "", branchName: a.branchName || "", createdAt: serverTimestamp() });
+      groupId = gref.id; groupName = a.newGroupName;
+    }
+  }
+  if (!confirm(a.name + " এর আবেদন অনুমোদন করবেন? কাস্টমারের তথ্য যাচাইকৃত হিসেবে সেভ হবে।")) { return; }
+
+  btn.disabled = true;
+  try {
+    const base = { name: a.name, phone: a.phone, address: a.address, husbandName: a.husbandName || "", lastAppId: id };
+    let custId = a.customerId;
+    if (custId) {
+      const oldId = custCache[custId] && custCache[custId].lastAppId;
+      if (oldId && oldId !== id) {
+        const ps = await getDocs(photoQuery(oldId, a.branchId));
+        ps.forEach(function (d) { batch.delete(d.ref); });
+      }
+      batch.update(doc(db, "customers", custId), Object.assign({}, base, { verified: true, verifiedAt: serverTimestamp(), verifiedBy: me.name }));
+    } else {
+      const cref = doc(collection(db, "customers"));
+      custId = cref.id;
+      batch.set(cref, Object.assign({}, base, {
+        groupId: groupId, groupName: groupName, branchId: a.branchId || "", branchName: a.branchName || "",
+        verified: true, verifiedAt: serverTimestamp(), verifiedBy: me.name, createdAt: serverTimestamp()
+      }));
+    }
+    const bsel = $("biz_" + id);
+    const bizUid = bsel ? (bsel.value === "__office" ? "" : bsel.value) : (a.bizUid || "");
+    const bizName = bsel ? (bsel.value === "__office" ? "অফিস" : ((usersCache[bsel.value] && usersCache[bsel.value].name) || a.bizName || "")) : (a.bizName || "অফিস");
+    batch.update(doc(db, "applications", id), {
+      status: "approved", customerId: custId, groupId: groupId, groupName: groupName,
+      bizUid: bizUid, bizName: bizName,
+      decidedBy: me.name, decidedAt: serverTimestamp()
+    });
+    await batch.commit();
+    await loadGroups();
+    await loadCustomers();
+    await syncPhoneIndex(custId);
+    fillCollectGroups();
+    await loadApplications();
+    alert("অনুমোদন হয়েছে ✅ কাস্টমার এখন লোন ট্যাবে পাবেন।");
+  } catch (e) { alert("ত্রুটি: " + e.message); btn.disabled = false; }
+}
+
+async function rejectApp(id, btn) {
+  const a = appsCache[id];
+  if (!a || a.status !== "pending") { return; }
+  if (!confirm(a.name + " এর আবেদন বাতিল করবেন? ছবিগুলো মুছে যাবে, শুধু নাম-ফোন-ঠিকানা থাকবে।")) { return; }
+  btn.disabled = true;
+  try {
+    const ps = await getDocs(photoQuery(id, a.branchId));
+    const batch = writeBatch(db);
+    ps.forEach(function (d) { batch.delete(d.ref); });
+    batch.update(doc(db, "applications", id), { status: "rejected", decidedBy: me.name, decidedAt: serverTimestamp() });
+    await batch.commit();
+    await loadApplications();
+    alert("আবেদন বাতিল হয়েছে, ছবি মোছা হয়েছে।");
+  } catch (e) { alert("ত্রুটি: " + e.message); btn.disabled = false; }
+}
+
+/* ---------- ড্যাশবোর্ড ---------- */
+function renderDashboard() {
+  if (!me || me.role !== "admin") { return; }
+  const dStr = $("dDate").value || todayStr();
+  const D = parseDate(dStr);
+
+  const dueToday = [];
+  const overList = [];
+  const freqCount = { weekly: 0, "14days": 0, monthly: 0 };
+  let expected = 0, leftAmt = 0, leftCount = 0, overTotal = 0, totalOutstanding = 0, activeCount = 0;
+
+  Object.keys(loansCache).forEach(function (id) {
+    const a = analyze(loansCache[id], dStr);
+    const paidAll = paidOf(id);
+    if (a.total - paidAll > 0) { activeCount++; totalOutstanding += a.total - paidAll; }
+    if (!a.active) { return; }
+    const cust = custCache[a.l.customerId] || {};
+    const row = { a: a, phone: cust.phone, left: 0, days: 0 };
+
+    if (a.todayInst > 0) {
+      expected += a.todayInst;
+      freqCount[a.l.frequency] = (freqCount[a.l.frequency] || 0) + 1;
+      row.left = Math.max(0, a.todayInst - a.paidDay);
+      if (row.left > 0) { leftAmt += row.left; leftCount++; }
+      dueToday.push(row);
+    }
+    if (a.overEnd > 0) {
+      const fu = firstUnpaidDate(a.l, a.paidUpTo);
+      row.days = (fu && fu < D) ? Math.round((D - fu) / 86400000) : 0;
+      overList.push(row);
+      overTotal += a.overEnd;
+    }
+  });
+
+  let colTotal = 0;
+  const colMap = {};
+  Object.keys(collByLoan).forEach(function (id) {
+    collByLoan[id].forEach(function (c) {
+      if (String(c.collectionDate) === dStr) {
+        const amt = Number(c.amount);
+        colTotal += amt;
+        const k = c.staffUid || c.staffName;
+        if (!colMap[k]) { colMap[k] = { name: c.staffName, amount: 0, count: 0 }; }
+        colMap[k].amount += amt;
+        colMap[k].count++;
+      }
+    });
+  });
+
+  $("kpis").innerHTML =
+    '<div class="kpi"><b>' + expected + '</b><span>আজ আদায়যোগ্য (টাকা) — ' + dueToday.length + ' জন</span></div>' +
+    '<div class="kpi"><b class="green">' + colTotal + '</b><span>এই দিনে আদায় হয়েছে (টাকা)</span></div>' +
+    '<div class="kpi"><b>' + leftAmt + '</b><span>আজকের কিস্তি বাকি (টাকা) — ' + leftCount + ' জন</span></div>' +
+    '<div class="kpi"><b class="red">' + overTotal + '</b><span>Overdue (টাকা) — ' + overList.length + ' জন</span></div>' +
+    '<div class="kpi"><b>' + totalOutstanding + '</b><span>মোট বাকি (টাকা) — ' + activeCount + 'টি চালু লোন</span></div>';
+
+  $("dFreq").textContent = "আজকের কিস্তি: সাপ্তাহিক " + (freqCount.weekly || 0) + " জন | ১৪ দিনের " + (freqCount["14days"] || 0) + " জন | মাসিক " + (freqCount.monthly || 0) + " জন";
+
+  dueToday.sort(function (x, y) {
+    return String(x.a.l.groupName).localeCompare(String(y.a.l.groupName)) || String(x.a.l.customerName).localeCompare(String(y.a.l.customerName));
+  });
+  let h1 = "";
+  dueToday.forEach(function (r) {
+    const ok = r.a.paidDay >= r.a.todayInst;
+    h1 += '<div class="item">' + (ok ? "✅ " : "⏳ ") + "<b>" + esc(r.a.l.customerName) + "</b> (" + esc(r.a.l.groupName) + ") — " + freqName(r.a.l.frequency) + "<br>" +
+          (r.phone ? telLink(r.phone) + "<br>" : "") +
+          "কিস্তি: " + r.a.todayInst + " টাকা | আজ জমা: " + r.a.paidDay + " টাকা</div>";
+  });
+  $("dDue").innerHTML = h1 || "এই দিনে কোনো কিস্তি নেই";
+
+  overList.sort(function (x, y) { return y.days - x.days; });
+  let h2 = "";
+  overList.forEach(function (r) {
+    h2 += '<div class="item"><b>' + esc(r.a.l.customerName) + "</b> (" + esc(r.a.l.groupName) + ")<br>" +
+          (r.phone ? telLink(r.phone) + "<br>" : "") +
+          '<span class="red">বকেয়া: ' + r.a.overEnd + " টাকা" + (r.days > 0 ? " | " + r.days + " দিন দেরি" : "") + "</span></div>";
+  });
+  $("dOver").innerHTML = h2 || "কোনো Overdue নেই 🎉";
+
+  const cArr = Object.keys(colMap).map(function (k) { return colMap[k]; });
+  cArr.sort(function (x, y) { return y.amount - x.amount; });
+  let h4 = "";
+  cArr.forEach(function (c) {
+    h4 += '<div class="item"><b>' + esc(c.name) + "</b> — " + c.amount + " টাকা (" + c.count + "টি এন্ট্রি)</div>";
+  });
+  $("dCol").innerHTML = h4 || "এই দিনে কোনো আদায় হয়নি";
+  renderAnalytics();
+}
+/* ---------- মাসিক ব্যবসার রিপোর্ট (ব্রাঞ্চ ও স্টাফ অনুযায়ী) ---------- */
+function bizTable(rows, totalLabel) {
+  const keys = Object.keys(rows).sort(function (a, b) { return (rows[b].cash + rows[b].prod) - (rows[a].cash + rows[a].prod); });
+  const T = { cash: 0, prod: 0, nw: 0, old: 0, col: 0 };
+  let h = '<div style="overflow-x:auto"><table class="tbl"><tr><th>নাম</th><th>ক্যাশ লোন</th><th>প্রোডাক্ট লোন</th><th>মোট ব্যবসা</th><th>নতুন</th><th>পুরনো</th><th>আদায়</th></tr>';
+  keys.forEach(function (k) {
+    const r = rows[k];
+    T.cash += r.cash; T.prod += r.prod; T.nw += r.nw; T.old += r.old; T.col += r.col;
+    h += "<tr><td>" + esc(k) + "</td><td>" + r.cash + "</td><td>" + r.prod + "</td><td><b>" + (r.cash + r.prod) + "</b></td><td>" + r.nw + "</td><td>" + r.old + "</td><td class='green'>" + r.col + "</td></tr>";
+  });
+  h += "<tr class='tot'><td>" + esc(totalLabel) + "</td><td>" + T.cash + "</td><td>" + T.prod + "</td><td>" + (T.cash + T.prod) + "</td><td>" + T.nw + "</td><td>" + T.old + "</td><td>" + T.col + "</td></tr></table></div>";
+  return { html: h, total: T };
+}
+function appDateStr(a) {
+  if (!a.createdAt || !a.createdAt.seconds) { return ""; }
+  return ymd(new Date(a.createdAt.seconds * 1000));
+}
+function businessHtml(fStr, eStr) {
+  const byBranch = {};
+  function row(bid, nm) {
+    if (!byBranch[bid]) { byBranch[bid] = {}; }
+    if (!byBranch[bid][nm]) { byBranch[bid][nm] = { cash: 0, prod: 0, nw: 0, old: 0, col: 0 }; }
+    return byBranch[bid][nm];
+  }
+  Object.keys(loansCache).forEach(function (id) {
+    const l = loansCache[id];
+    if (!l.loanDate || l.loanDate < fStr || l.loanDate > eStr) { return; }
+    const rw = row(l.branchId || "", l.bizName || "ব্যবসা নির্ধারিত নয় (আগের লোন)");
+    const p = Number(l.principal);
+    if (l.loanType === "product") { rw.prod += p; } else { rw.cash += p; }
+    if (l.isRepeat === true) { rw.old += p; } else if (l.isRepeat === false) { rw.nw += p; }
+  });
+  Object.keys(collByLoan).forEach(function (lid) {
+    collByLoan[lid].forEach(function (c) {
+      const cd = String(c.collectionDate);
+      if (cd < fStr || cd > eStr) { return; }
+      row(c.branchId || "", c.staffName).col += Number(c.amount);
+    });
+  });
+  const bids = Object.keys(byBranch).sort(function (a, b) { return branchName(a).localeCompare(branchName(b)); });
+  let h = "";
+  const sumRows = {};
+  let per = "";
+  bids.forEach(function (bid) {
+    const t = bizTable(byBranch[bid], "মোট");
+    per += "<h4>🏢 " + esc(branchName(bid)) + "</h4>" + t.html;
+    sumRows[branchName(bid)] = { cash: t.total.cash, prod: t.total.prod, nw: t.total.nw, old: t.total.old, col: t.total.col };
+  });
+  const all = bizTable(sumRows, "সব ব্রাঞ্চ মিলিয়ে");
+  h += '<div class="box"><h3>🏆 ব্যবসা (লোন ডিসবার্সের দিন ধরে)</h3><p class="hint">ব্রাঞ্চ অনুযায়ী মোট। "নতুন" = কাস্টমারের প্রথম লোন, "পুরনো" = আগে কোনো লোন নেওয়া কাস্টমার।</p>' +
+       (bids.length ? all.html : "এই সময়ে কোনো ব্যবসা নেই") + "</div>";
+  h += '<div class="box"><h3>👤 ব্রাঞ্চ ধরে স্টাফ অনুযায়ী ব্যবসা ও আদায়</h3>' + (per || "তথ্য নেই") + "</div>";
+
+  const ap = {};
+  Object.keys(appsCache).forEach(function (id) {
+    const a = appsCache[id];
+    const ds = appDateStr(a);
+    if (!ds || ds < fStr || ds > eStr) { return; }
+    const k = a.staffName || "অজানা";
+    if (!ap[k]) { ap[k] = { pending: 0, approved: 0, disbursed: 0, rejected: 0, amount: 0 }; }
+    ap[k][a.status] = (ap[k][a.status] || 0) + 1;
+    (a.requests || []).forEach(function (r) { ap[k].amount += Number(r.amount); });
+  });
+  const ak = Object.keys(ap).sort(function (x, y) { return (ap[y].pending + ap[y].approved + ap[y].disbursed + ap[y].rejected) - (ap[x].pending + ap[x].approved + ap[x].disbursed + ap[x].rejected); });
+  let at = '<div style="overflow-x:auto"><table class="tbl"><tr><th>স্টাফ</th><th>অপেক্ষায়</th><th>অনুমোদিত</th><th>লোন চালু</th><th>বাতিল</th><th>আবেদনের টাকা</th></tr>';
+  ak.forEach(function (k) {
+    const r = ap[k];
+    at += "<tr><td>" + esc(k) + "</td><td>" + r.pending + "</td><td>" + r.approved + "</td><td class='green'>" + r.disbursed + "</td><td class='red'>" + r.rejected + "</td><td>" + r.amount + "</td></tr>";
+  });
+  at += "</table></div>";
+  h += '<div class="box"><h3>📝 কে কতগুলো আবেদন এনেছে</h3>' + (ak.length ? at : "এই সময়ে কোনো আবেদন নেই") + "</div>";
+  return h;
+}
+
+/* ---------- ড্যাশবোর্ড: গ্রাফিক্স ও সময়কাল ভিত্তিক বিশ্লেষণ ---------- */
+function anRange() {
+  const t = parseDate(todayStr());
+  const p = $("anPeriod").value;
+  let f = t, e = t;
+  if (p === "yesterday") { f = e = addDays(t, -1); }
+  else if (p === "week") { const dow = (t.getDay() + 6) % 7; f = addDays(t, -dow); }
+  else if (p === "month") { f = new Date(t.getFullYear(), t.getMonth(), 1); }
+  else if (p === "lastmonth") { f = new Date(t.getFullYear(), t.getMonth() - 1, 1); e = new Date(t.getFullYear(), t.getMonth(), 0); }
+  else if (p === "d30") { f = addDays(t, -29); }
+  else if (p === "year") { f = new Date(t.getFullYear(), 0, 1); }
+  else if (p === "lastyear") { f = new Date(t.getFullYear() - 1, 0, 1); e = new Date(t.getFullYear() - 1, 11, 31); }
+  else if (p === "all") {
+    let min = null;
+    Object.keys(loansCache).forEach(function (id) {
+      const d = loansCache[id].loanDate || loansCache[id].firstDueDate;
+      if (d && (!min || d < min)) { min = d; }
+    });
+    f = min ? parseDate(min) : t;
+  } else if (p === "custom") {
+    f = $("anFrom").value ? parseDate($("anFrom").value) : t;
+    e = $("anTo").value ? parseDate($("anTo").value) : t;
+  }
+  return { from: f, to: e };
+}
+
+/* গোল চার্ট: সবুজ = আদায়, লাল = বাকি */
+function donutSvg(pct, label) {
+  const g = Math.max(0, Math.min(100, pct));
+  return '<svg viewBox="0 0 42 42" width="130" height="130">' +
+    '<circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e5484d" stroke-width="6"></circle>' +
+    '<circle cx="21" cy="21" r="15.9155" fill="none" stroke="#16a34a" stroke-width="6" stroke-dasharray="' + g + ' ' + (100 - g) + '" stroke-dashoffset="25"></circle>' +
+    '<text x="21" y="21.5" text-anchor="middle" font-size="7" font-weight="700" fill="#111">' + Math.round(g) + '%</text>' +
+    '<text x="21" y="27.5" text-anchor="middle" font-size="3.4" fill="#555">' + esc(label) + '</text></svg>';
+}
+function ringCard(title, due, got, extra) {
+  const left = Math.max(0, due - got);
+  const pct = due > 0 ? Math.min(100, got * 100 / due) : (got > 0 ? 100 : 0);
+  return '<div class="ringBox"><b>' + title + '</b>' + donutSvg(pct, "আদায়") +
+    '<div class="legend"><span class="dotG"></span> আদায় ' + got + ' (' + Math.round(pct) + '%)</div>' +
+    '<div class="legend"><span class="dotR"></span> বাকি ' + left + ' (' + (due > 0 ? Math.round(100 - pct) : 0) + '%)</div>' +
+    '<div class="hint">আদায়যোগ্য ছিল: ' + due + ' টাকা</div>' + (extra || "") + '</div>';
+}
+function barRows(rows, unit) {
+  let max = 0;
+  rows.forEach(function (r) { if (r.value > max) { max = r.value; } });
+  let h = "";
+  rows.forEach(function (r) {
+    const w = max > 0 ? Math.round(r.value * 100 / max) : 0;
+    h += '<div class="brow"><div class="bname">' + esc(r.name) + '</div><div class="btrack"><div class="bfill" style="width:' + w + '%"></div></div><div class="bval">' + r.value + (unit || "") + '</div></div>';
+  });
+  return h;
+}
+function pctRows(rows) {
+  let h = "";
+  rows.forEach(function (r) {
+    const p = r.due > 0 ? Math.min(100, Math.round(r.got * 100 / r.due)) : 0;
+    h += '<div class="brow"><div class="bname">' + esc(r.name) + '</div><div class="btrack red"><div class="bfill" style="width:' + p + '%"></div></div><div class="bval">' + (r.due > 0 ? p + "%" : "—") + '</div></div>' +
+         '<div class="bsub">আদায় ' + r.got + ' / ' + r.due + ' টাকা</div>';
+  });
+  return h;
+}
+
+function renderAnalytics() {
+  if (!me || me.role !== "admin" || !$("anOut")) { return; }
+  const r = anRange();
+  const fStr = ymd(r.from), eStr = ymd(r.to);
+  $("anCustom").style.display = $("anPeriod").value === "custom" ? "block" : "none";
+  if (r.from > r.to) { $("anRange").textContent = "শুরুর তারিখ শেষের তারিখের আগে হতে হবে"; $("anOut").innerHTML = ""; return; }
+  $("anRange").textContent = fmt(r.from) + " থেকে " + fmt(r.to) + " (" + (Math.round((r.to - r.from) / 86400000) + 1) + " দিন)";
+  const today = parseDate(todayStr());
+  const effTo = r.to < today ? r.to : today;
+
+  const days = Math.round((r.to - r.from) / 86400000) + 1;
+  const mode = days <= 14 ? "day" : days <= 120 ? "week" : "month";
+  function bucket(d) {
+    if (mode === "day") { return ymd(d); }
+    if (mode === "week") { const k = addDays(d, -((d.getDay() + 6) % 7)); return ymd(k); }
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1);
+  }
+  function bucketLabel(k) {
+    if (mode === "month") { const p = k.split("-"); return pad2(Number(p[1])) + "/" + String(p[0]).slice(2); }
+    const d = parseDate(k); return pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1);
+  }
+  const buckets = {};
+  function bk(k) { if (!buckets[k]) { buckets[k] = { due: 0, got: 0 }; } return buckets[k]; }
+
+  const type = { cash: { due: 0, got: 0, out: 0, disb: 0, n: 0 }, product: { due: 0, got: 0, out: 0, disb: 0, n: 0 } };
+  const grp = {}, stf = {};
+  let totalOut = 0, activeCount = 0;
+
+  Object.keys(loansCache).forEach(function (id) {
+    const l = loansCache[id];
+    const tp = l.loanType === "product" ? "product" : "cash";
+    const gk = l.groupId || l.groupName;
+    if (!grp[gk]) { grp[gk] = { name: l.groupName, due: 0, got: 0 }; }
+    const rem = Number(l.totalPayable) - paidOf(id);
+    if (rem > 0) { totalOut += rem; activeCount++; type[tp].out += rem; }
+    if (l.loanDate && l.loanDate >= fStr && l.loanDate <= eStr) { type[tp].disb += Number(l.principal); type[tp].n++; }
+    buildSchedule(l).forEach(function (s) {
+      if (s.date >= r.from && s.date <= effTo) {
+        type[tp].due += s.amount; grp[gk].due += s.amount; bk(bucket(s.date)).due += s.amount;
+      }
+    });
+    (collByLoan[id] || []).forEach(function (c) {
+      const cd = String(c.collectionDate);
+      if (cd >= fStr && cd <= eStr) {
+        const a = Number(c.amount);
+        type[tp].got += a; grp[gk].got += a; bk(bucket(parseDate(cd))).got += a;
+        const sk = c.staffUid || c.staffName;
+        if (!stf[sk]) { stf[sk] = { name: c.staffName, value: 0 }; }
+        stf[sk].value += a;
+      }
+    });
+  });
+
+  const allDue = type.cash.due + type.product.due;
+  const allGot = type.cash.got + type.product.got;
+  let h = '<div class="box"><div class="kpis">' +
+    '<div class="kpi"><b>' + activeCount + '</b><span>মোট চালু লোন</span></div>' +
+    '<div class="kpi"><b class="red">' + totalOut + '</b><span>বাজারে মোট বাকি (টাকা)</span></div>' +
+    '<div class="kpi"><b>' + allDue + '</b><span>এই সময়ে আদায়যোগ্য (টাকা)</span></div>' +
+    '<div class="kpi"><b class="green">' + allGot + '</b><span>এই সময়ে আদায় (টাকা)</span></div></div>' +
+    (allGot > allDue ? '<p class="hint">ℹ️ আদায় বেশি দেখাচ্ছে কারণ আগের বকেয়া বা আগাম কিস্তিও এই সময়ে জমা পড়েছে।</p>' : "") + '</div>';
+
+  h += '<div class="box"><h3>🎯 আদায়ের হার</h3><div class="rings">' +
+    ringCard("সব মিলিয়ে", allDue, allGot) + '</div></div>';
+
+  h += '<div class="box"><h3>💼 ক্যাশ ও প্রোডাক্ট লোন</h3><div class="rings">' +
+    ringCard("💵 ক্যাশ লোন", type.cash.due, type.cash.got, '<div class="hint">এই সময়ে দেওয়া: ' + type.cash.disb + ' টাকা (' + type.cash.n + 'টি)<br>এখন বাকি: ' + type.cash.out + ' টাকা</div>') +
+    ringCard("🛋️ প্রোডাক্ট লোন", type.product.due, type.product.got, '<div class="hint">এই সময়ে দেওয়া: ' + type.product.disb + ' টাকা (' + type.product.n + 'টি)<br>এখন বাকি: ' + type.product.out + ' টাকা</div>') +
+    '</div></div>';
+
+  const gRows = Object.keys(grp).map(function (k) { return grp[k]; }).filter(function (g) { return g.due > 0 || g.got > 0; });
+  gRows.sort(function (a, b) { return (a.due ? a.got / a.due : 1) - (b.due ? b.got / b.due : 1); });
+  h += '<div class="box"><h3>👥 গ্রুপ অনুযায়ী আদায় %</h3><p class="hint">সবচেয়ে দুর্বল গ্রুপ উপরে</p>' + (pctRows(gRows) || "তথ্য নেই") + '</div>';
+
+  const sRows = Object.keys(stf).map(function (k) { return stf[k]; });
+  sRows.sort(function (a, b) { return b.value - a.value; });
+  h += '<div class="box"><h3>🧑‍💼 স্টাফ অনুযায়ী আদায় (টাকা)</h3>' + (barRows(sRows, " ৳") || "এই সময়ে কোনো আদায় নেই") + '</div>';
+
+  const keys = Object.keys(buckets).sort();
+  let maxV = 0;
+  keys.forEach(function (k) { maxV = Math.max(maxV, buckets[k].due, buckets[k].got); });
+  const bw = 34, hh = 120;
+  let svg = "";
+  keys.forEach(function (k, i) {
+    const x = i * (bw + 8) + 6;
+    const hd = maxV ? buckets[k].due * hh / maxV : 0;
+    const hg = maxV ? buckets[k].got * hh / maxV : 0;
+    svg += '<rect x="' + x + '" y="' + (hh - hd + 4) + '" width="15" height="' + hd + '" fill="#e5484d" rx="2"></rect>' +
+           '<rect x="' + (x + 16) + '" y="' + (hh - hg + 4) + '" width="15" height="' + hg + '" fill="#16a34a" rx="2"></rect>' +
+           '<text x="' + (x + 15) + '" y="' + (hh + 18) + '" text-anchor="middle" font-size="9" fill="#555">' + bucketLabel(k) + '</text>';
+  });
+  const W = Math.max(300, keys.length * (bw + 8) + 12);
+  h += '<div class="box"><h3>📈 ' + (mode === "day" ? "দিনভিত্তিক" : mode === "week" ? "সপ্তাহভিত্তিক" : "মাসভিত্তিক") + ' ধারা</h3>' +
+    '<div class="legend"><span class="dotR"></span> আদায়যোগ্য &nbsp; <span class="dotG"></span> আদায়</div>' +
+    '<div style="overflow-x:auto"><svg width="' + W + '" height="' + (hh + 26) + '">' + (svg || "") + '</svg></div>' +
+    (keys.length ? "" : "<p class='hint'>তথ্য নেই</p>") + '</div>';
+
+  h += businessHtml(fStr, eStr);
+  $("anOut").innerHTML = h;
+}
+$("anPeriod").onchange = renderAnalytics;
+$("anFrom").onchange = renderAnalytics;
+$("anTo").onchange = renderAnalytics;
+
+$("dDate").onchange = function () { renderDashboard(); };
+
+/* ---------- দিন সমাপ্তি রিপোর্ট ---------- */
+function dueRowHtml(a) {
+  const cust = custCache[a.l.customerId] || {};
+  const todayLeft = Math.max(0, a.todayInst - a.paidDay);
+  const prev = Math.max(0, a.pendingEnd - todayLeft);
+  return '<div class="item"><b>' + esc(a.l.customerName) + "</b> (" + esc(a.l.groupName) + ")<br>" +
+         (cust.phone ? telLink(cust.phone) + "<br>" : "") +
+         "আজকের কিস্তি বাকি: " + todayLeft + " | আগের বকেয়া: " + prev +
+         " | <b>মোট ডিউ: " + a.pendingEnd + " টাকা</b></div>";
+}
+
+function renderReport() {
+  if (!isMgr()) { return; }
+  const dStr = $("rDate").value || todayStr();
+
+  const staffMap = {};
+  const gStaffCount = {};
+  function newStaff(uid, name) {
+    return { uid: uid, name: name, collected: 0, entries: 0, groups: {}, n: 0, paid: 0, expected: 0, todayLeft: 0, dueRows: [] };
+  }
+
+  Object.keys(collByLoan).forEach(function (lid) {
+    collByLoan[lid].forEach(function (c) {
+      if (String(c.collectionDate) !== dStr) { return; }
+      const uid = c.staffUid || ("n_" + c.staffName);
+      if (!staffMap[uid]) { staffMap[uid] = newStaff(uid, c.staffName); }
+      staffMap[uid].collected += Number(c.amount);
+      staffMap[uid].entries++;
+      if (!gStaffCount[c.groupId]) { gStaffCount[c.groupId] = {}; }
+      gStaffCount[c.groupId][uid] = (gStaffCount[c.groupId][uid] || 0) + 1;
+    });
+  });
+  Object.keys(subsCache).forEach(function (k) {
+    const s = subsCache[k];
+    if (s.date === dStr && !staffMap[s.staffUid]) { staffMap[s.staffUid] = newStaff(s.staffUid, s.staffName); }
+  });
+
+  /* প্রতিটি গ্রুপ কার, ঠিক করা: ওই দিন যে স্টাফ ওই গ্রুপে সবচেয়ে বেশি এন্ট্রি দিয়েছে */
+  const owner = {};
+  Object.keys(gStaffCount).forEach(function (gid) {
+    let best = null, bc = -1;
+    Object.keys(gStaffCount[gid]).forEach(function (u) {
+      if (gStaffCount[gid][u] > bc) { bc = gStaffCount[gid][u]; best = u; }
+    });
+    owner[gid] = best;
+    if (best && staffMap[best]) { staffMap[best].groups[gid] = (groupsCache[gid] && groupsCache[gid].name) || ""; }
+  });
+
+  const un = newStaff("none", "আজ আদায় হয়নি এমন গ্রুপ");
+  let totExpected = 0, totCollected = 0, totPending = 0;
+
+  Object.keys(loansCache).forEach(function (id) {
+    const a = analyze(loansCache[id], dStr);
+    if (!a.active) { return; }
+    const st = owner[a.l.groupId] ? staffMap[owner[a.l.groupId]] : null;
+    const tgt = st || un;
+    if (a.todayInst > 0) {
+      tgt.n++;
+      tgt.expected += a.todayInst;
+      totExpected += a.todayInst;
+      if (a.paidDay >= a.todayInst) { tgt.paid++; } else { tgt.todayLeft += a.todayInst - a.paidDay; }
+    }
+    if (a.pendingEnd > 0) { tgt.dueRows.push(a); totPending += a.pendingEnd; }
+  });
+
+  let totCash = 0, submittedCount = 0;
+  const staffArr = Object.keys(staffMap).map(function (k) { return staffMap[k]; });
+  staffArr.sort(function (x, y) { return String(x.name).localeCompare(String(y.name)); });
+
+  let html = "";
+  staffArr.forEach(function (s) {
+    totCollected += s.collected;
+    const cash = cashCache[dStr + "_" + s.uid];
+    const sub = subsCache[dStr + "_" + s.uid];
+    if (cash) { totCash += Number(cash.amount); }
+    if (sub) { submittedCount++; }
+    const gNames = Object.keys(s.groups).map(function (g) { return s.groups[g]; }).join(", ") || "—";
+
+    let dueHtml = "";
+    s.dueRows.sort(function (x, y) { return y.pendingEnd - x.pendingEnd; });
+    s.dueRows.forEach(function (a) { dueHtml += dueRowHtml(a); });
+
+    html += '<div class="box"><h3>👤 ' + esc(s.name) + "</h3>" +
+      (sub ? '<span class="green">✅ দিনের হিসাব জমা দিয়েছেন</span>' : '<span class="red">⏳ দিনের হিসাব এখনো জমা দেননি</span>') +
+      "<br>গ্রুপ: " + esc(gNames) +
+      "<br>আজ কিস্তি ছিল: <b>" + s.n + "</b> জন | টাকা এনেছে: <b>" + s.paid + "</b> জন | ডিউ: <b>" + (s.n - s.paid) + "</b> জন" +
+      "<br>আদায়যোগ্য (আজকের কিস্তি): " + s.expected + " টাকা" +
+      "<br>আদায় করেছে (মোট): <b>" + s.collected + " টাকা</b> (" + s.entries + "টি এন্ট্রি)" +
+      "<br>আজকের কিস্তি বাবদ ডিউ: " + s.todayLeft + " টাকা" +
+      '<label>ক্যাশ জমা (আমি পেয়েছি)</label>' +
+      '<input id="cash_' + esc(s.uid) + '" type="number" placeholder="টাকা" value="' + (cash ? esc(cash.amount) : "") + '">' +
+      '<button class="small" data-cash="' + esc(s.uid) + '" data-name="' + esc(s.name) + '">ক্যাশ সেভ করুন</button>' +
+      (cash ? "<br>ক্যাশ পেয়েছি: " + cash.amount + " টাকা | পার্থক্য: " +
+        (Number(cash.amount) - s.collected === 0 ? '<span class="green">০ (মিলেছে)</span>' : '<span class="red">' + (Number(cash.amount) - s.collected) + " টাকা</span>") : "") +
+      "<details><summary>ডিউ তালিকা (" + s.dueRows.length + " জন)</summary>" + (dueHtml || "কোনো ডিউ নেই 🎉") + "</details></div>";
+  });
+
+  let unHtml = "";
+  un.dueRows.sort(function (x, y) { return y.pendingEnd - x.pendingEnd; });
+  un.dueRows.forEach(function (a) { unHtml += dueRowHtml(a); });
+  if (un.n > 0 || un.dueRows.length > 0) {
+    html += '<div class="box"><h3>📌 ' + esc(un.name) + "</h3>" +
+      "আজ কিস্তি ছিল: <b>" + un.n + "</b> জন | আদায়যোগ্য: " + un.expected + " টাকা" +
+      "<details><summary>ডিউ তালিকা (" + un.dueRows.length + " জন)</summary>" + (unHtml || "কোনো ডিউ নেই") + "</details></div>";
+  }
+
+  const summary = '<div class="box"><h3>📊 ' + fmt(parseDate(dStr)) + " এর সারসংক্ষেপ</h3>" +
+    '<div class="kpis">' +
+    '<div class="kpi"><b>' + totExpected + '</b><span>আজ আদায়যোগ্য (টাকা)</span></div>' +
+    '<div class="kpi"><b class="green">' + totCollected + '</b><span>মোট আদায় (টাকা)</span></div>' +
+    '<div class="kpi"><b>' + totCash + '</b><span>ক্যাশ পেয়েছি (টাকা)</span></div>' +
+    '<div class="kpi"><b class="red">' + totPending + '</b><span>মোট ডিউ (টাকা)</span></div>' +
+    "</div><p class='hint'>হিসাব জমা দিয়েছেন: " + submittedCount + " / " + staffArr.length + " জন স্টাফ</p></div>";
+
+  $("rOut").innerHTML = summary + (html || '<div class="box">এই দিনে কোনো আদায় হয়নি</div>');
+}
+
+$("rBtn").onclick = function () { renderReport(); };
+
+$("rOut").onclick = async function (e) {
+  const uid = e.target && e.target.getAttribute ? e.target.getAttribute("data-cash") : null;
+  if (!uid) { return; }
+  const dStr = $("rDate").value || todayStr();
+  const inp = $("cash_" + uid);
+  const amount = Number(inp.value);
+  if (inp.value === "" || !(amount >= 0)) { alert("ক্যাশের পরিমাণ সঠিকভাবে দিন"); return; }
+  const name = e.target.getAttribute("data-name");
+  try {
+    const su = usersCache[uid];
+    const data = { date: dStr, staffUid: uid, staffName: name, branchId: (su && su.branchIds && su.branchIds[0]) || curBranch || "", amount: amount, receivedBy: me.name, updatedAt: serverTimestamp() };
+    await setDoc(doc(db, "cashReceipts", dStr + "_" + uid), data);
+    cashCache[dStr + "_" + uid] = data;
+    renderReport();
+  } catch (err) { alert("ত্রুটি: " + err.message); }
+};
+
+/* ---------- স্টাফ ও ব্রাঞ্চ (অ্যাডমিন) ---------- */
+async function reloadUsersAndBranches() {
+  const bs = await getDocs(collection(db, "branches"));
+  branchesCache = {};
+  bs.forEach(function (d) { branchesCache[d.id] = Object.assign({ id: d.id }, d.data()); });
+  const us = await getDocs(collection(db, "users"));
+  usersCache = {};
+  us.forEach(function (d) { usersCache[d.id] = Object.assign({ uid: d.id }, d.data()); });
+}
+
+function buildBranchSelect() {
+  const ids = myBranchIds().slice().sort(function (a, b) { return branchName(a).localeCompare(branchName(b)); });
+  const canAll = isAdmin() || (isMgr() && ids.length > 1);
+  let opt = "";
+  if (canAll) { opt += '<option value="">সব ব্রাঞ্চ</option>'; }
+  ids.forEach(function (id) { opt += '<option value="' + esc(id) + '">' + esc(branchName(id)) + "</option>"; });
+  $("branchSel").innerHTML = opt;
+  $("branchWrap").style.display = (ids.length > 1 || (isAdmin() && ids.length >= 1)) ? "block" : "none";
+  let saved = null;
+  try { saved = localStorage.getItem("curBranch_" + me.uid); } catch (e) { saved = null; }
+  if (saved === "" && canAll) { curBranch = ""; }
+  else if (saved && ids.indexOf(saved) >= 0) { curBranch = saved; }
+  else { curBranch = canAll ? "" : (ids[0] || ""); }
+  $("branchSel").value = curBranch;
+}
+$("branchSel").onchange = async function () {
+  curBranch = $("branchSel").value;
+  try { localStorage.setItem("curBranch_" + me.uid, curBranch); } catch (e) { /* ঠিক আছে */ }
+  $("branchSel").disabled = true;
+  try { await reloadAll(); } catch (e) { alert("ত্রুটি: " + e.message); }
+  $("branchSel").disabled = false;
+};
+
+async function reloadAll() {
+  await loadGroups();
+  await loadCustomers();
+  await loadCollections();
+  await loadSubs();
+  await loadCash();
+  await loadLoans();
+  await loadApplications();
+  await loadDisbursements();
+  fillApplyBranches();
+  fillApplyGroups();
+  fillBiz();
+  updateSubmitInfo();
+  fillCollectGroups();
+}
+
+async function renderStaffTab() {
+  if (!isAdmin()) { return; }
+  try { await reloadUsersAndBranches(); } catch (e) { alert("ত্রুটি: " + e.message); return; }
+  const bids = Object.keys(branchesCache).sort(function (a, b) { return branchName(a).localeCompare(branchName(b)); });
+  let bh = "";
+  bids.forEach(function (id) { bh += '<div class="item">🏢 ' + esc(branchName(id)) + "</div>"; });
+  $("branchList").innerHTML = bh || "এখনো কোনো ব্রাঞ্চ নেই। নিচে নাম লিখে ব্রাঞ্চ যোগ করুন।";
+  let mo = "";
+  bids.forEach(function (id) { mo += '<option value="' + esc(id) + '">' + esc(branchName(id)) + "</option>"; });
+  $("migBranch").innerHTML = mo;
+
+  const list = Object.keys(usersCache).map(function (k) { return usersCache[k]; });
+  list.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); });
+  let h = "";
+  list.forEach(function (u) {
+    const pending = u.active === false && (!u.branchIds || u.branchIds.length === 0);
+    const self = u.uid === me.uid;
+    h += '<div class="item"><b>' + esc(u.name) + "</b> " + (pending ? '<span class="pill pend">⏳ অপেক্ষায়</span>' : u.active === false ? '<span class="pill rej">বন্ধ</span>' : '<span class="pill appr">চালু</span>') +
+         " <span class='hint'>" + esc(u.email || "") + "</span>";
+    if (u.isOwner) {
+      h += "<br>👑 মূল মালিক (এটা বদলানো যায় না)</div>";
+      return;
+    }
+    h += '<label>নাম</label><input id="su_n_' + esc(u.uid) + '" value="' + esc(u.name) + '">' +
+         '<label>রোল</label><select id="su_r_' + esc(u.uid) + '"' + (self ? " disabled" : "") + ">" +
+         ["staff", "manager", "admin"].map(function (r) { return '<option value="' + r + '"' + (u.role === r ? " selected" : "") + ">" + roleName(r) + "</option>"; }).join("") + "</select>" +
+         '<label><input type="checkbox" id="su_a_' + esc(u.uid) + '"' + (u.active === false ? "" : " checked") + (self ? " disabled" : "") + "> চালু (লগইন করতে পারবে)</label>" +
+         "<label>কোন কোন ব্রাঞ্চে কাজ করবে (অ্যাডমিনের জন্য লাগে না, সব ব্রাঞ্চ দেখে)</label><div>";
+    bids.forEach(function (b) {
+      h += '<label style="display:inline-block;margin-right:12px"><input type="checkbox" data-sb="' + esc(u.uid) + '" value="' + esc(b) + '"' + ((u.branchIds || []).indexOf(b) >= 0 ? " checked" : "") + "> " + esc(branchName(b)) + "</label>";
+    });
+    h += '</div><button class="small" data-usave="' + esc(u.uid) + '">সেভ করুন</button></div>';
+  });
+  $("userList").innerHTML = h || "কেউ নেই";
+}
+
+$("userList").onclick = async function (e) {
+  const uid = e.target && e.target.getAttribute ? e.target.getAttribute("data-usave") : null;
+  if (!uid) { return; }
+  const name = $("su_n_" + uid).value.trim();
+  const role = $("su_r_" + uid).value;
+  const active = $("su_a_" + uid).checked;
+  const bs = [];
+  document.querySelectorAll('[data-sb="' + uid + '"]').forEach(function (c) { if (c.checked) { bs.push(c.value); } });
+  if (!name) { alert("নাম দিন"); return; }
+  if (role !== "admin" && active && bs.length === 0) { alert("অন্তত একটা ব্রাঞ্চ বাছুন"); return; }
+  if (role === "admin" && uid !== me.uid && !confirm("এই ব্যক্তিকে অ্যাডমিন করলে সে ড্যাশবোর্ড, রিপোর্ট ও সব ব্রাঞ্চের সব কিছু দেখতে ও বদলাতে পারবে। নিশ্চিত?")) { return; }
+  e.target.disabled = true;
+  try {
+    const upd = { name: name, role: role, branchIds: role === "admin" ? [] : bs };
+    if (uid !== me.uid) { upd.active = active; }
+    await updateDoc(doc(db, "users", uid), upd);
+    await renderStaffTab();
+    alert("সেভ হয়েছে ✅");
+  } catch (err) { alert("ত্রুটি: " + err.message); e.target.disabled = false; }
+};
+
+$("addBranchBtn").onclick = async function () {
+  const nm = $("newBranchName").value.trim();
+  if (!nm) { alert("ব্রাঞ্চের নাম লিখুন"); return; }
+  const dup = Object.keys(branchesCache).some(function (k) { return String(branchesCache[k].name).toLowerCase() === nm.toLowerCase(); });
+  if (dup) { alert("এই নামে ব্রাঞ্চ আগেই আছে"); return; }
+  try {
+    await addDoc(collection(db, "branches"), { name: nm, createdAt: serverTimestamp() });
+    $("newBranchName").value = "";
+    await renderStaffTab();
+    buildBranchSelect();
+    fillApplyBranches();
+  } catch (e) { alert("ত্রুটি: " + e.message); }
+};
+
+$("migBtn").onclick = async function () {
+  const bid = $("migBranch").value;
+  if (!bid) { alert("আগে একটা ব্রাঞ্চ বানান ও বাছুন"); return; }
+  if (!confirm("ব্রাঞ্চ ছাড়া সব পুরনো ডেটা \"" + branchName(bid) + "\" ব্রাঞ্চে বসবে। শুরু করবেন?")) { return; }
+  $("migBtn").disabled = true;
+  try {
+    const colls = ["groups", "customers", "applications", "appPhotos", "loans", "collections", "disbursements", "daySubmissions", "cashReceipts"];
+    let total = 0;
+    for (let ci = 0; ci < colls.length; ci++) {
+      const snap = await getDocs(collection(db, colls[ci]));
+      const todo = [];
+      snap.forEach(function (d) { if (!d.data().branchId) { todo.push(d.ref); } });
+      for (let i = 0; i < todo.length; i += 400) {
+        const b = writeBatch(db);
+        todo.slice(i, i + 400).forEach(function (r) { b.update(r, { branchId: bid, branchName: branchName(bid) }); });
+        await b.commit();
+      }
+      total += todo.length;
+      $("migMsg").textContent = colls[ci] + " শেষ। এ পর্যন্ত " + total + "টি ডেটা ঠিক হয়েছে...";
+    }
+    curBranch = "";
+    await reloadAll();
+    const cids = Object.keys(custCache);
+    for (let i = 0; i < cids.length; i++) { await syncPhoneIndex(cids[i]); }
+    $("migMsg").textContent = "সম্পন্ন ✅ মোট " + total + "টি ডেটায় ব্রাঞ্চ বসেছে।";
+  } catch (e) { $("migMsg").textContent = "ত্রুটি: " + e.message; }
+  $("migBtn").disabled = false;
+};
+
+/* ---------- লগইন অবস্থা ---------- */
+onAuthStateChanged(auth, async function (user) {
+  if (!user) {
+    me = null;
+    $("loginBox").style.display = "block";
+    $("app").style.display = "none";
+    return;
+  }
+  try {
+    const snap = await getDoc(doc(db, "users", user.uid));
+    if (!snap.exists()) {
+      const nm = String(user.email || "নতুন").split("@")[0];
+      await setDoc(doc(db, "users", user.uid), { name: nm, email: user.email || "", role: "staff", active: false, branchIds: [], createdAt: serverTimestamp() });
+      $("err").textContent = "আপনার অ্যাকাউন্ট খোলা হয়েছে। অ্যাডমিন চালু করার পর লগইন করতে পারবেন।";
+      await signOut(auth);
+      return;
+    }
+    me = snap.data();
+    me.uid = user.uid;
+    if (me.active === false) {
+      $("err").textContent = "আপনার অ্যাকাউন্ট এখন চালু নেই। অ্যাডমিনের সাথে যোগাযোগ করুন।";
+      me = null;
+      await signOut(auth);
+      return;
+    }
+    await reloadUsersAndBranches();
+    if (!isAdmin() && myBranchIds().length === 0) {
+      $("err").textContent = "আপনাকে কোনো ব্রাঞ্চ দেওয়া হয়নি। অ্যাডমিনের সাথে যোগাযোগ করুন।";
+      me = null;
+      await signOut(auth);
+      return;
+    }
+    $("who").textContent = "স্বাগতম, " + me.name + " (" + roleName(me.role) + ")";
+    $("loginBox").style.display = "none";
+    $("app").style.display = "block";
+    $("kDate").value = todayStr();
+    $("sDate").value = todayStr();
+    $("dDate").value = todayStr();
+    $("rDate").value = todayStr();
+    $("aFilter").value = isMgr() ? "pending" : "all";
+
+    document.querySelectorAll(".mgrOnly").forEach(function (el) {
+      el.style.display = isMgr() ? "block" : "none";
+    });
+    $("tabD").style.display = isAdmin() ? "block" : "none";
+    $("tabR").style.display = isMgr() ? "block" : "none";
+    $("tabS").style.display = isAdmin() ? "block" : "none";
+
+    buildBranchSelect();
+    await reloadAll();
+    const hadDraft = restoreDraft();
+    showTab(hadDraft ? "a" : (isAdmin() ? "d" : (isMgr() ? "a" : "k")));
+  } catch (e) {
+    $("err").textContent = "ত্রুটি: " + e.message;
+    me = null;
+    await signOut(auth);
+  }
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () { /* ঠিক আছে */ });
+  });
+}
+</script>
+</body>
+</html>
